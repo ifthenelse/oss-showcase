@@ -1,0 +1,92 @@
+name: Publish GitHub release
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Version tag (for example, v1.2.3)
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: oss-showcase-release
+  cancel-in-progress: false
+env:
+  RELEASE_TAG: ${{ inputs.tag }}
+jobs:
+  prepare:
+    if: github.ref_type == 'branch' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      assets: ${{ steps.assets.outputs.present }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Prepare release assets
+        id: assets
+        env:
+          BUILD_SCRIPT: $build_script
+        run: |
+          if [[ "$RELEASE_TAG" == *[!A-Za-z0-9.-]* ]] ||
+            [[ ! "$RELEASE_TAG" =~ ^v?(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z]+([.-][0-9A-Za-z]+)*)?$ ]]; then
+            echo 'Enter a version tag such as v1.2.3' >&2
+            exit 1
+          fi
+          if [[ -z "$BUILD_SCRIPT" ]]; then
+            echo 'present=false' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          export RELEASE_ASSETS
+          RELEASE_ASSETS="$(mktemp -d)"
+          bash "./$BUILD_SCRIPT"
+          shopt -s nullglob dotglob
+          cd "$RELEASE_ASSETS"
+          files=(*)
+          (( ${#files[@]} )) || { echo 'The build produced no release assets' >&2; exit 1; }
+          for file in "${files[@]}"; do
+            if [[ ! -f "$file" || -L "$file" || "$file" == SHA256SUMS ||
+                  "$file" == *[!A-Za-z0-9._-]* || ! "$file" =~ ^[A-Za-z0-9] ]]; then
+              echo 'Release assets must be regular files with safe filenames' >&2
+              exit 1
+            fi
+          done
+          LC_ALL=C sha256sum -- "${files[@]}" > SHA256SUMS
+          echo "directory=$RELEASE_ASSETS" >> "$GITHUB_OUTPUT"
+          echo 'present=true' >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: steps.assets.outputs.present == 'true'
+        with:
+          name: release-assets
+          path: ${{ steps.assets.outputs.directory }}
+          if-no-files-found: error
+  release:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        if: needs.prepare.outputs.assets == 'true'
+        with:
+          name: release-assets
+          path: release-assets
+      - name: Publish verified tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ref="refs/tags/$RELEASE_TAG"
+          exists="$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$RELEASE_TAG" --jq "any(.[]; .ref == \"$ref\")")"
+          if [[ "$exists" == false ]]; then
+            gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f "ref=$ref" -f "sha=$GITHUB_SHA" >/dev/null
+          fi
+          actual="$(gh api "repos/$GITHUB_REPOSITORY/commits/$RELEASE_TAG" --jq .sha)"
+          [[ "$actual" == "$GITHUB_SHA" ]] || { echo "The tag points to a different commit" >&2; exit 1; }
+          args=(--repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes)
+          if [[ "$RELEASE_TAG" == *-* ]]; then
+            args+=(--prerelease)
+          fi
+          shopt -s nullglob
+          gh release create "$RELEASE_TAG" "${args[@]}" release-assets/*

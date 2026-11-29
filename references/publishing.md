@@ -23,9 +23,19 @@ Use the supported search and answer intents from the [market memo](research.md).
 
 ## Draft deployment
 
-The workflow is manual dispatch from the default branch, passes only the explicit allowlist to the Pages upload action, and compares Pages configuration with the rendered canonical at release time. It uses pinned action versions, has no LLM call, and scopes write permissions to the deploy job. Verify a fresh local build with `python3 .agents/showcase/validate.py --stage <new-directory>`. Review the artifact before authorizing deployment. Excluded files in `docs/` stay excluded even when present in Git. To use the workflow after approval, Pages must use GitHub Actions as the source. If the project already publishes Pages, follow its existing deployment path.
+The workflow is manual dispatch from the default branch, passes only the explicit allowlist to the Pages upload action, and compares Pages configuration with the rendered canonical at release time. It uses pinned action versions, has no LLM call, and scopes write permissions to the deploy job. Verify a fresh local build with `python3 .agents/showcase/validate.py --stage <new-directory>`. Review the artifact before authorizing deployment. Excluded files in `docs/` stay excluded even when present in Git. To use the workflow after approval, Pages must use GitHub Actions as the source. Inspect the current Pages source and repository workflows before drafting. Use `--keep-workflow` when a Pages branch, a reusable or external workflow, or an alternative deployment path is already active. Local detection covers common Pages workflow names and actions. The skill cannot discover branch-based Pages settings or external delivery from local files alone.
 
 [GitHub Pages workflow](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) · [Pages publishing source and custom domains](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+
+## Draft an on-demand release workflow
+
+Inspect existing release workflows and scripts, release history, reusable jobs and any external pipeline before creating a file. Reuse that path when it exists. Use `--keep-release-workflow` for a release path the local detector cannot identify. The starter is intended for GitHub repositories with no release pipeline and is generated as `.github/workflows/oss-showcase-release.yml`.
+
+The starter dispatches only from the default branch. It publishes a versioned GitHub Release for the dispatched commit and lets GitHub attach its source archives. For a project with a verified Linux-runner asset build or aggregation script, set `release_workflow.build_script` in product facts to its repo-relative `.sh` path. The checked-in script must run without publication credentials and put only the explicitly intended regular files in `$RELEASE_ASSETS`. It can read `$RELEASE_TAG`. The workflow computes `SHA256SUMS` and passes the assets to a separate publishing job. Projects that need a native runner matrix can adapt a reviewed draft to their existing build commands and tests before committing it. Preserve the repository's version policy and release checks.
+
+After merge and explicit authorization, dispatch the approved workflow from the default branch with the verified version. Check the tag's target and the resulting release and assets. If a tag already points to the selected commit, the workflow reuses it. If the tag points to another commit, investigate and choose the correct commit or next version without moving the existing tag. Check the release state in GitHub before retrying a partially completed run.
+
+[GitHub workflow dispatch](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_dispatch) · [GitHub release command](https://cli.github.com/manual/gh_release_create)
 
 ## Publish to GitHub Pages
 

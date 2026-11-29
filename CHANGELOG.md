@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0 (2026-11-29)
+
+- Draft missing on-demand GitHub Release and Pages workflows while preserving existing delivery paths.
+- Generate Homebrew, MacPorts, Scoop and Chocolatey recipes for verified portable release archives.
+- Present verified package manager installation commands before download and source instructions in generated READMEs.
+
 ## 0.2.2 (2026-11-27)
 
 - License OSS Showcase under MIT and include the license in shell installations.

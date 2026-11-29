@@ -6,7 +6,7 @@ $summary
 [Project website]($canonical)
 
 $demo
-## $quickstart
+${package_installs}## $quickstart
 
 $setup
 

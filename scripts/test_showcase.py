@@ -1,4 +1,5 @@
 """Offline smoke tests for generated artifacts and refresh state."""
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -7,7 +8,9 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from xml.etree import ElementTree
 
+from distribution import RELEASE_WORKFLOW
 from showcase import FACTS, PACKAGE, PROFILES, STATE, WORKFLOW
 from validate import PUBLIC_MANIFEST
 
@@ -194,6 +197,132 @@ class ShowcaseTest(unittest.TestCase):
         self.assertEqual((self.root / "README.md").read_text(), "Manual documentation")
         self.write("docs/index.html", "manual page changes")
         self.assertIn("conflict docs/index.html", self.command("apply", "--keep-readme", ok=False))
+
+    def test_only_scaffold_missing_workflows(self):
+        self.store_facts()
+        pages = ".github/workflows/deploy.yaml"
+        release = ".github/workflows/ship.yml"
+        contents = {
+            pages: "    uses: actions/deploy-pages@fixture",
+            release: "    run: gh release create v1.2.3",
+        }
+        for path, body in contents.items():
+            self.write(path, body)
+        self.command("preview", "draft")
+        for output in (WORKFLOW, RELEASE_WORKFLOW):
+            self.assertFalse((self.root / "draft" / output).exists())
+        self.command("apply")
+        self.assertFalse((self.root / WORKFLOW).exists())
+        self.assertFalse((self.root / RELEASE_WORKFLOW).exists())
+        for path, body in contents.items():
+            self.assertEqual((self.root / path).read_text(), body)
+            (self.root / path).unlink()
+
+        self.command("apply", "--keep-workflow", "--keep-release-workflow")
+        self.assertFalse((self.root / WORKFLOW).exists())
+        self.assertFalse((self.root / RELEASE_WORKFLOW).exists())
+        self.command("apply")
+        for output in (WORKFLOW, RELEASE_WORKFLOW):
+            self.assertIn("workflow_dispatch:", (self.root / output).read_text())
+        release_bytes = (self.root / RELEASE_WORKFLOW).read_bytes()
+        self.write("scripts/build.sh", "exit 0")
+        self.facts.update(release_workflow={"build_script": "scripts/build.sh"})
+        self.store_facts()
+        self.command("apply")
+        self.assertEqual((self.root / RELEASE_WORKFLOW).read_bytes(), release_bytes)
+
+    @unittest.skipUnless(shutil.which("bash") and shutil.which("sha256sum"), "Needs Bash and sha256sum")
+    def test_release_preparation_accepts_only_safe_versioned_regular_assets(self):
+        self.write("scripts/build.sh", 'printf sample > "$RELEASE_ASSETS/sample.zip"')
+        self.facts.update(release_workflow={"build_script": "scripts/build.sh"})
+        self.store_facts()
+        self.command("apply")
+        workflow = (self.root / RELEASE_WORKFLOW).read_text()
+        self.assertIn('BUILD_SCRIPT: "scripts/build.sh"', workflow)
+        preparation = workflow.split("        run: |\n", 1)[1].split("      - uses:", 1)[0]
+        preparation = "\n".join(line.removeprefix("          ") for line in preparation.splitlines())
+        output = self.root / "output"
+        scratch = self.root / "scratch"
+        scratch.mkdir()
+
+        def prepare(tag, script):
+            return subprocess.run(
+                ["bash", "-e", "-o", "pipefail", "-c", preparation], cwd=self.root,
+                env={**os.environ, "TMPDIR": str(scratch), "RELEASE_TAG": tag,
+                     "BUILD_SCRIPT": script, "GITHUB_OUTPUT": str(output)},
+                text=True, capture_output=True,
+            )
+
+        self.assertNotEqual(prepare("v1.2.3\nfalse", "").returncode, 0)
+        self.assertNotEqual(prepare("v01.2.3", "").returncode, 0)
+        self.assertEqual(prepare("v1.2.3", "").returncode, 0)
+        self.assertEqual(output.read_text(), "present=false\n")
+        self.assertEqual(prepare("v1.2.3-rc.1", "scripts/build.sh").returncode, 0)
+        asset_dir = Path(output.read_text().split("directory=", 1)[1].splitlines()[0])
+        self.assertEqual((asset_dir / "SHA256SUMS").read_text(),
+                         f'{hashlib.sha256(b"sample").hexdigest()}  sample.zip\n')
+        self.write("scripts/build.sh", 'ln -s "$PWD/example.txt" "$RELEASE_ASSETS/sample.zip"')
+        self.assertNotEqual(prepare("v1.2.3", "scripts/build.sh").returncode, 0)
+        self.write("scripts/build.sh", "exit 0")
+        self.assertNotEqual(prepare("v1.2.3", "scripts/build.sh").returncode, 0)
+
+    def test_package_recipes_and_verified_readme_install_order(self):
+        release = "https://github.com/sample/tool/releases"
+        self.facts["package_distribution"] = {
+            "name": "sample-cli", "command": "sample", "version": "1.2.3", "tag": "v1.2.3",
+            "license": "MIT", "license_url": "https://github.com/sample/tool/blob/v1.2.3/LICENSE",
+            "managers": ["homebrew", "macports", "scoop", "chocolatey"],
+            "assets": [
+                {"os": "macos", "arch": "arm64", "file": "mac.tar.gz", "bin": "sample",
+                 "extract_dir": "mac", "sha256": "a" * 64},
+                {"os": "linux", "arch": "x86_64", "file": "linux.tar.gz", "bin": "sample",
+                 "sha256": "b" * 64},
+                {"os": "windows", "arch": "x86_64", "file": "windows.zip", "bin": "bin/sample.exe",
+                 "extract_dir": "windows", "sha256": "c" * 64},
+            ],
+        }
+        self.facts["evidence"]["package_distribution"] = ["example.txt"]
+        site_url = self.facts.pop("site_url")
+        self.store_facts()
+        self.assertIn("create", self.command("packages", "--dry-run"))
+        self.assertFalse((self.root / STATE).exists())
+        self.command("packages")
+        self.assertFalse((self.root / "docs").exists())
+        recipes = self.root / ".agents/showcase/launch/packages"
+        formula = (recipes / "homebrew/Formula/sample-cli.rb").read_text()
+        self.assertIn(f"{release}/download/v1.2.3/mac.tar.gz", formula)
+        self.assertIn("on_linux", formula)
+        self.assertIn('bin.install executable => "sample"', formula)
+        portfile = (recipes / "macports/devel/sample-cli/Portfile").read_text()
+        self.assertIn("worksrcdir      mac", portfile)
+        self.assertNotIn("linux.tar.gz", portfile)
+        manifest = json.loads((recipes / "scoop/bucket/sample-cli.json").read_text())
+        self.assertEqual(list(manifest["architecture"]), ["64bit"])
+        self.assertEqual(manifest["architecture"]["64bit"]["bin"], [[r"bin\sample.exe", "sample"]])
+        self.assertEqual(manifest["architecture"]["64bit"]["extract_dir"], "windows")
+        chocolatey = recipes / "chocolatey"
+        ElementTree.parse(chocolatey / "sample-cli.nuspec")
+        self.assertIn(f"{release}/download/v1.2.3/windows.zip",
+                      (chocolatey / "tools/chocolateyinstall.ps1").read_text())
+        self.assertIn("windows/bin/sample.exe", (chocolatey / "tools/chocolateyinstall.ps1").read_text())
+        self.assertIn("current", self.command("packages"))
+
+        self.facts.update(site_url=site_url, setup="Download the archive or build from source.")
+        self.facts["package_installs"] = [{"label": "Homebrew (macOS and Linux)",
+                                           "command": "brew install sample/tools/sample-cli"}]
+        self.store_facts()
+        self.assertIn("requires evidence", self.command("apply", ok=False))
+        self.facts["evidence"]["package_installs"] = ["example.txt"]
+        self.store_facts()
+        self.command("apply")
+        readme = (self.root / "README.md").read_text()
+        self.assertLess(readme.index("brew install"), readme.index("Download the archive"))
+
+        spec = self.facts["package_distribution"]
+        spec["assets"][0]["bin"] = "../outside"
+        self.store_facts()
+        self.assertIn("executable path", self.command("packages", ok=False))
+        self.assertEqual((recipes / "homebrew/Formula/sample-cli.rb").read_text(), formula)
 
     def test_matching_content_does_not_grant_ownership(self):
         self.store_facts()

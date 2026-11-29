@@ -4,7 +4,8 @@ OSS Showcase helps maintainers get a working repository ready to share. The inst
 
 - `SKILL.md` and `references/` describe how the host agent inspects a project, selects a mode and uses optional integrations.
 - `scripts/showcase.py` reads the selected profile and shared facts, applies templates and tracks generated files and stage fingerprints. It vendors the standalone validator into the target project.
-- `scripts/validate.py` checks the generated site and stages the public manifest and its files for Pages. `templates/pages.yml` is the deployment template for a target project.
+- `scripts/validate.py` checks the generated site and stages the public manifest and its files for Pages. `templates/pages.yml` is the deployment template for a target project. `templates/release.yml` is the corresponding on-demand GitHub Release template.
+- `scripts/distribution.py` uses verified versioned asset metadata to draft portable binary recipes and inserts verified package install commands in the README.
 - Templates, CLI behavior, shared facts consumed by the generator and generated public paths form the user-facing contract for releases.
 
 ## Project artifacts
