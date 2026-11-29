@@ -5,7 +5,7 @@
 - Draft missing on-demand GitHub Release and Pages workflows while preserving existing delivery paths.
 - Generate Homebrew, MacPorts, Scoop and Chocolatey recipes for verified portable release archives.
 - Present verified package manager installation commands before download and source instructions in generated READMEs.
-- Expand the README and project site with requirements, usage, workflows and package recipe support.
+- Explain when to use OSS Showcase, what happens on the first run, and how to prepare materials for sharing. Cover requirements, workflows, and package recipes in the README and site.
 
 ## 0.2.2 (2026-11-27)
 

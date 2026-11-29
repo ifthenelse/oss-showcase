@@ -1,13 +1,13 @@
 # Operating modes
 
-Invoke `$oss-showcase [mode]` in Codex or `/oss-showcase [mode]` in Claude Code. Use the guided default for a ready product and audit for an explicitly read-only review. Stage numbers refer to [stage routing](stages.md).
+Invoke `$oss-showcase [mode]` in Codex or `/oss-showcase [mode]` in Claude Code. Start with the default guided mode when your project works and you want help deciding what to prepare. Use `audit` when you only want a review. Stage numbers refer to [stage routing](stages.md).
 
-| Mode | Scope |
+| Mode | When to use it and what you get |
 | --- | --- |
 | Guided (default) | Follow the [guided workflow](execution.md#guided-workflow). Plan the showcase, execute the approved steps and track the remainder. |
 | `research` | Produce the [market discovery and competitor memo](research.md) and positioning. Include a domain shortlist when it is in scope. |
-| `build` or `init` | For a new showcase, run stages 1–9 using the [generation workflow](state.md). Add stage 10 if launch drafts are requested. Build writes locally. Review missing [release and Pages workflows](publishing.md#draft-deployment) before merging. |
-| `refresh` | Check [stage fingerprints](state.md#refresh-plan) and preview stale or missing showcase work. Write new files or update verified skill-owned outputs. |
+| `build` or `init` | To prepare the public materials for the first time, run stages 1–9 using the [generation workflow](state.md). Add stage 10 if launch drafts are requested. Build writes locally. Review missing [release and Pages workflows](publishing.md#draft-deployment) before merging. |
+| `refresh` | When the project has changed, see which materials need updating and preview the changes. The skill uses [file checks](state.md#refresh-plan) to keep track. Write new files or update verified skill-owned outputs. |
 | `audit` | Inspect existing surfaces using relevant parts of stages 1 and 4–9. Run read-only checks, use scratch for diagnostics and report severity, evidence, affected paths and fixes. |
 | `prepare-release <ref>` | Verify the requested tag or ref and changelog. Inspect it in a scratch checkout if it differs from the working tree. Update release-specific showcase claims and examples. Keep working install commands and evergreen release links. Refresh the demo if its inputs or displayed version changed. Run affected checks, draft release notes when needed, and generate eligible [package recipes](packages.md#render-recipes-for-portable-binaries) once their release asset facts are verified. |
 | `plan [ref]` or `launch` | Review current market research, positioning, landing copy and discovery readiness first. Draft the [channel plan and calendar](distribution.md), tracker and posts in `.agents/showcase/launch/` or the project's existing planning location. Include eligible [package drafts](packages.md) for apps and CLIs. |
