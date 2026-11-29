@@ -239,6 +239,7 @@ class ShowcaseTest(unittest.TestCase):
         self.command("apply")
         workflow = (self.root / RELEASE_WORKFLOW).read_text()
         self.assertIn('BUILD_SCRIPT: "scripts/build.sh"', workflow)
+        self.assertIn('commits/$ref" --jq .sha', workflow)
         preparation = workflow.split("        run: |\n", 1)[1].split("      - uses:", 1)[0]
         preparation = "\n".join(line.removeprefix("          ") for line in preparation.splitlines())
         output = self.root / "output"
