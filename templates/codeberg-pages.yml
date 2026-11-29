@@ -1,0 +1,18 @@
+name: Publish OSS Showcase to Codeberg Pages
+on:
+  workflow_dispatch:
+jobs:
+  pages:
+    if: forgejo.ref == 'refs/heads/$source_branch'
+    runs-on: docker
+    steps:
+      - uses: https://github.com/actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - run: python3 .agents/showcase/validate.py --stage _showcase_site
+      - uses: https://codeberg.org/git-pages/action@2b24bbb7ff943d3c8fe1df91326adec66daea6dd # v2.2.0
+        with:
+          site: $site_url
+          server: codeberg.page
+          token: ${{ forgejo.token }}
+          source: _showcase_site/

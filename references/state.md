@@ -23,6 +23,8 @@ Record after a successful review, never merely to clear a stale flag. Compare th
 
 ## Render and review
 
+Set the verified public URL and select the [site hosting provider](site-hosting.md) before generating a deployment pipeline.
+
 ```sh
 python3 "$showcase_skill/scripts/showcase.py" plan
 python3 "$showcase_skill/scripts/showcase.py" apply

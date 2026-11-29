@@ -11,7 +11,8 @@ import unittest
 from xml.etree import ElementTree
 
 from distribution import RELEASE_WORKFLOW
-from showcase import FACTS, PACKAGE, PROFILES, STATE, WORKFLOW
+from showcase import FACTS, PACKAGE, PROFILES, STATE
+from site_deployment import WORKFLOW
 from validate import PUBLIC_MANIFEST
 
 
@@ -230,6 +231,83 @@ class ShowcaseTest(unittest.TestCase):
         self.store_facts()
         self.command("apply")
         self.assertEqual((self.root / RELEASE_WORKFLOW).read_bytes(), release_bytes)
+
+    def test_builds_one_site_workflow_per_supported_forge(self):
+        cases = (
+            ("github.com/sample/tool", "sample.github.io/tool/", WORKFLOW, "deploy-pages"),
+            ("gitlab.com/sample/tool", "sample.gitlab.io/tool/", ".gitlab-ci.yml", "publish: _showcase_site"),
+            ("bitbucket.org/sample/tool", "sample.bitbucket.io/tool/", "bitbucket-pipelines.yml",
+             "git@bitbucket.org:sample/sample.bitbucket.io.git"),
+            ("codeberg.org/sample/tool", "sample.codeberg.page/tool/", ".forgejo/workflows/oss-showcase-pages.yml",
+             "git-pages/action@"),
+            ("dev.azure.com/sample/tools/_git/tool", "tool.azurestaticapps.net/", "azure-pipelines.yml",
+             "AzureStaticWebApp@0"),
+            ("git.code.sf.net/p/tool/code", "tool.sourceforge.io/", "Jenkinsfile",
+             "web.sourceforge.net:/home/project-web/tool/htdocs/"),
+        )
+        for index, (repo, site, workflow, marker) in enumerate(cases):
+            with self.subTest(repo=repo):
+                target = self.root / f"forge-{index}"
+                target.mkdir()
+                (target / ".agents").mkdir()
+                (target / "example.txt").write_text("fixture")
+                facts = dict(self.facts, repo_url=f"https://{repo}", site_url=f"https://{site}",
+                             site_deployment={"branch": "trunk"})
+                (target / FACTS).write_text(json.dumps(facts))
+                self.command("--root", str(target), "apply")
+                pipeline = (target / workflow).read_text()
+                self.assertIn(marker, pipeline)
+                self.assertIn("validate.py --stage _showcase_site", pipeline)
+                self.assertNotIn("$source_branch", pipeline)
+                self.assertIn(f'https://{site}', (target / "docs/index.html").read_text())
+                website = json.loads((target / PUBLIC_MANIFEST).read_text())
+                self.assertEqual(website["url"], f"https://{site}")
+                self.assertEqual("robots.txt" in website["files"], site.count("/") == 1)
+                if workflow != WORKFLOW:
+                    self.assertFalse((target / WORKFLOW).exists())
+                    self.assertFalse((target / RELEASE_WORKFLOW).exists())
+
+    def test_keeps_existing_ci_configuration_and_previews_pipeline(self):
+        self.facts.update(repo_url="https://gitlab.com/sample/tool", site_url="https://sample.gitlab.io/tool/")
+        self.store_facts()
+        ci = "existing-job:\n  script: [echo existing]\n"
+        self.write(".gitlab-ci.yml", ci)
+        self.command("apply")
+        self.assertEqual((self.root / ".gitlab-ci.yml").read_text(), ci)
+        candidate = self.root / "candidate"
+        self.command("preview", str(candidate))
+        self.assertIn("oss-showcase-pages:", (candidate / ".gitlab-ci.yml").read_text())
+        self.command("preview", "--keep-workflow", str(self.root / "kept"))
+        self.assertFalse((self.root / "kept/.gitlab-ci.yml").exists())
+
+    def test_keep_workflow_allows_a_site_outside_the_default_host(self):
+        self.facts.update(repo_url="https://bitbucket.org/sample/tool", site_url="https://docs.example.org/tool/")
+        self.store_facts()
+        self.command("apply", "--keep-workflow")
+        self.assertTrue((self.root / "docs/index.html").is_file())
+        self.assertFalse((self.root / "bitbucket-pipelines.yml").exists())
+
+    def test_deployment_uses_confirmed_destinations(self):
+        invalid = (
+            ("https://bitbucket.org/sample/tool", "https://other.bitbucket.io/tool/", {}),
+            ("https://codeberg.org/sample/tool", "https://sample.codeberg.page/other/", {}),
+            ("https://git.code.sf.net/p/tool/code", "https://other.sourceforge.io/", {}),
+            ("https://dev.azure.com/sample/tools/_git/tool", "https://tool.azurestaticapps.net/path/", {}),
+            ("https://gitlab.com/sample/tool", "https://sample.gitlab.io/tool/", {"branch": "main\nfalse"}),
+        )
+        for repo, site, settings in invalid:
+            with self.subTest(repo=repo):
+                self.facts.update(repo_url=repo, site_url=site, site_deployment=settings)
+                self.store_facts()
+                self.command("apply", ok=False)
+                self.assertFalse((self.root / "docs/index.html").exists())
+
+        self.facts.update(repo_url="https://code.example.org/sample/tool",
+                          site_url="https://docs.example.org/tool/", site_deployment={"provider": "gitlab"})
+        self.store_facts()
+        self.command("apply")
+        self.assertTrue((self.root / ".gitlab-ci.yml").is_file())
+        self.assertFalse((self.root / WORKFLOW).exists())
 
     @unittest.skipUnless(shutil.which("bash") and shutil.which("sha256sum"), "Needs Bash and sha256sum")
     def test_release_preparation_accepts_only_safe_versioned_regular_assets(self):

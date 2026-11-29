@@ -22,8 +22,8 @@ For example, if you've built a command line tool, start with one command and a s
 
 ## Features
 
-- **README, demo and project site.** Use real commands and examples from the project. Show the same example in the instructions, the demo, and a page people can visit.
-- **Release workflows.** Prepare manual GitHub Release and Pages workflows when the target repository needs them. Reuse existing release and deployment paths.
+- **README, demo and project site.** Use real commands and examples from the project. Show the same example in the instructions, the demo, and a page people can visit. See [which code hosts can publish the site](references/site-hosting.md).
+- **Release and site workflows.** Prepare a manual GitHub Release workflow and a site workflow for your code host when needed. Reuse existing release and deployment paths.
 - **Package recipes.** Draft Homebrew, MacPorts, Scoop and Chocolatey recipes from verified release archives. Put verified package manager commands first in the generated README.
 - **Launch planning.** Work out who might use the project, how to describe it, and where to share it. Review any draft announcements before posting.
 
@@ -85,7 +85,7 @@ See [all operating modes](references/modes.md) and [optional integrations](refer
 | Target | What OSS Showcase prepares |
 | --- | --- |
 | GitHub Release | A manual workflow on the default branch. It can publish GitHub's source archives or attach artifacts and SHA-256 checksums from an existing build script. |
-| GitHub Pages | A manual workflow that stages the reviewed public files. Branch-based or external deployments can use their current path. |
+| Project site | A pipeline that stages and publishes the reviewed public files. See the [hosting guide](references/site-hosting.md) for GitHub, GitLab, Bitbucket, Codeberg, Azure Repos, and SourceForge. |
 | macOS | Homebrew tap formula and MacPorts Portfile. |
 | Linux | Homebrew tap formula for matching Linux binaries. |
 | Windows | Scoop manifest and Chocolatey package files for supported ZIP archives. |
