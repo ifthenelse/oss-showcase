@@ -1,9 +1,11 @@
 ---
 name: oss-showcase
-description: Help someone with a working open source project get it ready to share. Use when they need a README, real demo, project documentation site, release materials, or an announcement plan, or when a new release calls for updating those materials. Also use to review existing materials, research comparable projects, or prepare an approved publication.
+description: Get a working open source project ready to share with a README, demo, project site, release workflows, package recipes, and a launch plan. Use for first launches, release updates, audience and competitor research, or reviewing and publishing project materials.
 ---
 
 # OSS Showcase
+
+Use this skill when your code works and you still need to help people understand and try it. Start with the README, a real demo, or a project site. Add help with positioning, visual identity, release workflows, package recipes, and launch posts as needed.
 
 Start from a project that already runs. Help the maintainer decide who might use it, what example to show, and which materials they still need. Show the proposed steps before editing. Use a real example from the project across the README, demo, and page when it fits. Let the maintainer review and edit the drafts. Ask separately before publishing.
 

@@ -6,7 +6,9 @@
 
 I built OSS Showcase because I kept getting my code to work and putting it on GitHub, then getting stuck on how to tell people about it. I still had to pick a demo, write the instructions, put up a page, and figure out where to share it. I wanted a set of steps I could reuse for the next project.
 
-OSS Showcase is a set of instructions and tools your coding assistant can use. It reads your project and proposes a plan. From there, it can help you write the README, make a demo from a real example, and prepare a project page. You choose what to work on, edit the drafts, and decide what to publish.
+OSS Showcase helps your coding assistant take a working open source project from “the code runs” to “here's how to try it.” It reads your repo, helps you work out who it's for and how to describe it, and uses a real example to prepare a README, a demo, and a project site.
+
+If you need more, it can help with the visual identity, prepare release and website workflows, draft package manager recipes, and plan where and when to share the project. It starts with a plan. You choose the steps, edit the drafts, and approve anything that goes public.
 
 [![CI](https://github.com/ifthenelse/oss-showcase/actions/workflows/ci.yml/badge.svg)](https://github.com/ifthenelse/oss-showcase/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/ifthenelse/oss-showcase)](https://github.com/ifthenelse/oss-showcase/releases/latest)
