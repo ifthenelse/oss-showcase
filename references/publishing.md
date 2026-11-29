@@ -1,5 +1,7 @@
 # Publishing and discovery
 
+Choose a code host and verified public URL using the [site hosting guide](site-hosting.md). Use the matching pipeline and publication steps.
+
 The starter outputs one semantic page with native CSS and zero client JavaScript. Add sections or pages only when users need them and when the repository's validator and sitemap cover those routes.
 
 | Site type | Canonical example | Asset URL strategy |

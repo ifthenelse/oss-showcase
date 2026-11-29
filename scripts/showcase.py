@@ -12,9 +12,10 @@ import sys
 import tempfile
 
 from distribution import (
-    PAGES_MARKERS, RELEASE_MARKERS, RELEASE_WORKFLOW, install_markdown, package_drafts,
+    RELEASE_MARKERS, RELEASE_WORKFLOW, install_markdown, package_drafts,
     release_template, workflow_exists,
 )
+from site_deployment import WORKFLOW_PATHS, keep_site_workflow, site_workflow
 from validate import PUBLIC_MANIFEST, SITEMAP_NS, check_site, https_url, public_name, safe_path, sha
 
 PACKAGE = Path(__file__).resolve().parents[1]
@@ -23,7 +24,6 @@ FACTS = ".agents/product-facts.json"
 STATE = ".agents/showcase/state.json"
 STATE_DIR = ".agents/showcase"
 RENDERER = ".agents/showcase/validate.py"
-WORKFLOW = ".github/workflows/oss-showcase-pages.yml"
 FORMATS = {
     "logo": {".svg", ".png", ".webp"},
     "favicon": {".svg", ".png", ".ico"},
@@ -91,7 +91,7 @@ def evidence(value, root):
                 raise ValueError(f"Evidence file is missing: {ref}")
 
 
-def render(root):
+def render(root, *, include_site_workflow=True):
     facts = read_json(safe_path(root, FACTS))
     profile = facts["profile"]
     if profile not in PROFILES:
@@ -216,9 +216,10 @@ def render(root):
     generated.update({
         "README.md": readme.encode(),
         RENDERER: (PACKAGE / "scripts/validate.py").read_bytes(),
-        WORKFLOW: template("pages.yml").replace("$site_url", json.dumps(canonical)).encode(),
         PUBLIC_MANIFEST: json_bytes({"url": canonical, "files": {name: sha(data) for name, data in public.items()}}),
     })
+    if include_site_workflow:
+        generated.update(site_workflow(facts, canonical, template))
     if release := release_template(facts, root, template("release.yml"), safe_path):
         generated[RELEASE_WORKFLOW] = release
     return generated
@@ -276,17 +277,15 @@ def write_state(root, value):
 
 
 def generate(root, args):
-    outputs = render(root)
+    outputs = render(root, include_site_workflow=not args.keep_workflow)
     ignored = set()
     previewing = args.command == "preview"
     if getattr(args, "keep_readme", False):
         ignored.add("README.md")
     workflows = safe_path(root, ".github/workflows")
-    if getattr(args, "keep_workflow", False) or workflow_exists(
-        workflows, PAGES_MARKERS, re.compile(r"(?:^|[-_])pages?(?:$|[-_])"),
-        exclude=Path(WORKFLOW).name if previewing else None,
-    ):
-        ignored.add(WORKFLOW)
+    for output in WORKFLOW_PATHS & outputs.keys():
+        if keep_site_workflow(root, output, previewing, safe_path):
+            ignored.add(output)
     if getattr(args, "keep_release_workflow", False) or workflow_exists(
         workflows, RELEASE_MARKERS, re.compile(r"(?:^|[-_])releases?(?:$|[-_])"),
         exclude=Path(RELEASE_WORKFLOW).name if previewing else None,
@@ -366,6 +365,7 @@ def main():
     package_command = sub.add_parser("packages", help="Render reviewed package recipes without generating a site")
     package_command.add_argument("--dry-run", action="store_true")
     preview = sub.add_parser("preview")
+    preview.add_argument("--keep-workflow", action="store_true")
     preview.add_argument("destination", type=Path)
     for name in ("status", "record"):
         command = sub.add_parser(name)

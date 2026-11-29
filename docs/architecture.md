@@ -1,5 +1,7 @@
 # Architecture
 
+The same validated public bundle can be deployed through the [supported code hosts](../references/site-hosting.md).
+
 OSS Showcase helps maintainers get a working repository ready to share. The installed skill coordinates market research, branding, public assets and launch planning. Its Python scripts handle deterministic generation, state and validation.
 
 - `SKILL.md` and `references/` describe how the host agent inspects a project, selects a mode and uses optional integrations.

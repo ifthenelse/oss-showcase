@@ -28,6 +28,7 @@
     <nav aria-label="Primary">
       <a href="#quickstart">Quickstart</a>
       <a href="#demo">Demo</a>
+      <a href="#hosting">Site hosting</a>
       <a href="#distribution">Distribution</a>
       <a href="https://github.com/ifthenelse/oss-showcase">Repository</a>
       <a href="https://github.com/ifthenelse/oss-showcase/releases/latest">Latest release</a>
@@ -54,8 +55,14 @@
     <div class="answers">
 <section><h2>When is it useful?</h2><p>Use it when you can already run your project and still need to show someone how to try it. It also helps when a new release changes the instructions, demo, and site. For a quick README draft on its own, a single prompt may be enough.</p></section>
     <section><h2>What happens before the first edit?</h2><p>Your assistant shows you a plan first. Choose the steps you need, then review and edit the drafts. The skill records where you left off. Posting or deploying takes a separate approval.</p></section>
-    <section id="distribution"><h2>What if I also need to release the project?</h2><p>OSS Showcase can prepare a GitHub Release or Pages workflow if one is missing. For projects that ship downloadable binaries, it can draft the files needed for Homebrew, MacPorts, Scoop, and Chocolatey. It puts tested package manager commands first in the README once a package is available.</p><p><a href="https://github.com/ifthenelse/oss-showcase/blob/main/references/packages.md">Package recipe formats and requirements</a></p></section>
-    <section><h2>Which files reach GitHub Pages?</h2><p>The Pages build includes only the public files you reviewed. The skill checks those files before deployment and keeps the private planning notes out of the site.</p></section>
+    <section id="hosting">
+      <h2>Where can I host the project site?</h2>
+      <p>Use GitHub Pages, GitLab Pages, the Bitbucket Cloud workspace site, or Codeberg Pages. For Azure Repos, use Azure Static Web Apps. For SourceForge, use Project Web with Jenkins to run the publishing steps.</p>
+      <p>Give OSS Showcase the repository address and the address people will visit. It prepares the page and a pipeline for that host. You can review how to add the new publishing job if your project already has a pipeline.</p>
+      <p><a href="https://github.com/ifthenelse/oss-showcase/blob/main/references/site-hosting.md">Setup instructions for each host</a></p>
+    </section>
+    <section id="distribution"><h2>What if I also need to release the project?</h2><p>OSS Showcase can prepare a GitHub Release workflow if one is missing. For projects that ship downloadable binaries, it can draft the files needed for Homebrew, MacPorts, Scoop, and Chocolatey. It puts tested package manager commands first in the README once a package is available.</p><p><a href="https://github.com/ifthenelse/oss-showcase/blob/main/references/packages.md">Package recipe formats and requirements</a></p></section>
+    <section><h2>Which files reach the public site?</h2><p>The build includes only the public files you reviewed. The skill checks those files before deployment and keeps the private planning notes out of the site.</p></section>
     </div>
     <p>See the <a href="https://github.com/ifthenelse/oss-showcase/blob/main/references/execution.md#guided-workflow">approval rules</a>,
       <a href="https://github.com/ifthenelse/oss-showcase/blob/main/.agents/showcase/demo/README.md">demo recipe</a>, and
