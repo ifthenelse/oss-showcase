@@ -67,6 +67,14 @@ On a tiny synthetic Python CLI, Codex CLI and Claude Code CLI propose a showcase
 
 [How approvals work](references/execution.md#guided-workflow) · [Demo guide](references/demo.md) · [Launch planning](references/distribution.md)
 
+## Who does what
+
+Think of OSS Showcase as a small team you can ask for help. A developer advocate keeps the work focused on the people you want to reach. A technical writer helps make the README easy to follow, a developer educator turns a real example into a demo, and a release engineer prepares the publishing steps. If you ask for an announcement, the skill uses the approach that fits each channel.
+
+For example, say “Help me prepare the README and a demo for this repo. Start with the command people should try first.” The skill uses the same roles whether your assistant can delegate or works through the steps itself.
+
+[Team roles and what they produce](references/team-roles.md)
+
 ## Usage
 
 | Goal | Mode |

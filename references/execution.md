@@ -1,6 +1,6 @@
 # Execution and approvals
 
-The first thing the maintainer sees is a plan and a choice about the first step. After that, they can review the work in stages, skip steps, and edit the drafts. Publishing takes a separate approval.
+The first thing the maintainer sees is a plan and a choice about the first step. After that, they can review the work in stages, skip steps, and edit the drafts. Publishing takes a separate approval. The [team roles guide](team-roles.md) shows who leads each part of that work and what they hand back for review.
 
 ## Service preflight
 
