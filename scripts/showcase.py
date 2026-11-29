@@ -11,6 +11,10 @@ from string import Template
 import sys
 import tempfile
 
+from distribution import (
+    PAGES_MARKERS, RELEASE_MARKERS, RELEASE_WORKFLOW, install_markdown, package_drafts,
+    release_template, workflow_exists,
+)
 from validate import PUBLIC_MANIFEST, SITEMAP_NS, check_site, https_url, public_name, safe_path, sha
 
 PACKAGE = Path(__file__).resolve().parents[1]
@@ -185,12 +189,21 @@ def render(root):
     )
     runs = re.findall(r"`+", facts["example"])
     fence = "`" * max(3, max(map(len, runs), default=0) + 1)
-    readme = Template(template("README.md.in", root)).substitute(
+    readme_template = template("README.md.in", root)
+    package_installs = install_markdown(facts, plain_md)
+    readme = Template(readme_template).substitute(
         title=plain_md(title), summary=plain_md(summary), canonical=canonical, logo=logo_md, demo=demo_md,
         quickstart=plain_md(quickstart), setup=plain_md(facts["setup"]), example=facts["example"],
         fence=fence, code_language=code_language, result=plain_md(result),
+        package_installs=package_installs,
         sections="".join(f"\n## {plain_md(s['title'])}\n\n{plain_md(s['body'])}\n" for s in sections),
     )
+    if not re.search(r"\$(?:package_installs|\{package_installs\})", readme_template) and package_installs:
+        # Older project overrides do not have the dedicated insertion point.
+        heading = f"## {plain_md(quickstart)}"
+        if heading not in readme:
+            raise ValueError("Add $package_installs before the quickstart in the README override.")
+        readme = readme.replace(heading, package_installs + heading, 1)
     public["index.html"] = page.encode()
     public["sitemap.xml"] = f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="{SITEMAP_NS}"><url><loc>{escape(canonical)}</loc></url></urlset>\n'.encode()
     if site.path == "/":
@@ -206,6 +219,8 @@ def render(root):
         WORKFLOW: template("pages.yml").replace("$site_url", json.dumps(canonical)).encode(),
         PUBLIC_MANIFEST: json_bytes({"url": canonical, "files": {name: sha(data) for name, data in public.items()}}),
     })
+    if release := release_template(facts, root, template("release.yml"), safe_path):
+        generated[RELEASE_WORKFLOW] = release
     return generated
 
 
@@ -262,18 +277,44 @@ def write_state(root, value):
 
 def generate(root, args):
     outputs = render(root)
-    if args.command == "preview":
+    ignored = set()
+    previewing = args.command == "preview"
+    if getattr(args, "keep_readme", False):
+        ignored.add("README.md")
+    workflows = safe_path(root, ".github/workflows")
+    if getattr(args, "keep_workflow", False) or workflow_exists(
+        workflows, PAGES_MARKERS, re.compile(r"(?:^|[-_])pages?(?:$|[-_])"),
+        exclude=Path(WORKFLOW).name if previewing else None,
+    ):
+        ignored.add(WORKFLOW)
+    if getattr(args, "keep_release_workflow", False) or workflow_exists(
+        workflows, RELEASE_MARKERS, re.compile(r"(?:^|[-_])releases?(?:$|[-_])"),
+        exclude=Path(RELEASE_WORKFLOW).name if previewing else None,
+    ):
+        ignored.add(RELEASE_WORKFLOW)
+    if previewing:
         args.destination.mkdir()
         for name, data in outputs.items():
-            key = safe_path(args.destination, name)
-            atomic(key, data)
+            if name not in ignored:
+                atomic(safe_path(args.destination, name), data)
         print(f"Rendered draft files in {args.destination}. Existing project files are unchanged.")
         return
-    ignored = set()
-    if args.keep_readme:
-        ignored.add("README.md")
-    if args.keep_workflow or safe_path(root, WORKFLOW).exists():
-        ignored.add(WORKFLOW)
+    write_generated(root, args, outputs, ignored)
+
+
+def packages(root, args):
+    facts = read_json(safe_path(root, FACTS))
+    package_evidence = facts["evidence"].get("package_distribution", [])
+    for path in package_evidence:
+        if not safe_path(root, path).is_file():
+            raise ValueError(f"Evidence file is missing: {path}")
+    outputs = package_drafts(facts)
+    if not outputs:
+        raise ValueError("Provide package_distribution facts for at least one verified channel.")
+    write_generated(root, args, outputs, set())
+
+
+def write_generated(root, args, outputs, ignored):
     state = read_state(root)
     previously = state["generated"] if state.get("ownership_version") == 1 else {}
     changes = {}
@@ -296,11 +337,13 @@ def generate(root, args):
             status = "conflict"
             conflicts.append(name)
         print(f"{status} {name}")
-    for name in sorted(state["generated"].keys() - outputs.keys()):
-        print(f"retained outside generated output: {name}")
+    if args.command in {"plan", "apply"}:
+        for name in sorted(state["generated"].keys() - outputs.keys()):
+            if not name.startswith(f"{STATE_DIR}/launch/packages/"):
+                print(f"retained outside generated output: {name}")
     if conflicts:
         raise ValueError("Preview changes separately or keep the existing files. No generated files changed.")
-    if args.command == "apply" and changes:
+    if (args.command == "apply" or (args.command == "packages" and not args.dry_run)) and changes:
         state.update(ownership_version=1, generated=previously)
         for name, (old, data) in changes.items():
             if file_digest(root, name) != old:
@@ -319,6 +362,9 @@ def main():
         command = sub.add_parser(name)
         command.add_argument("--keep-readme", action="store_true")
         command.add_argument("--keep-workflow", action="store_true")
+        command.add_argument("--keep-release-workflow", action="store_true")
+    package_command = sub.add_parser("packages", help="Render reviewed package recipes without generating a site")
+    package_command.add_argument("--dry-run", action="store_true")
     preview = sub.add_parser("preview")
     preview.add_argument("destination", type=Path)
     for name in ("status", "record"):
@@ -328,8 +374,8 @@ def main():
             command.add_argument("stage")
     args = parser.parse_args()
     root = args.root.resolve(strict=True)
-    action = stages if args.command in {"status", "record"} else generate
-    if args.command in {"apply", "record"}:
+    action = {"status": stages, "record": stages, "packages": packages}.get(args.command, generate)
+    if args.command in {"apply", "record"} or (args.command == "packages" and not args.dry_run):
         with writing(root):
             action(root, args)
     else:
