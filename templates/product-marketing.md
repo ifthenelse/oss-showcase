@@ -2,6 +2,8 @@
 
 ## Product and primary task
 
+## Real need and what the product solves
+
 ## Audience and prerequisites
 
 ## Positioning and verified differentiators
