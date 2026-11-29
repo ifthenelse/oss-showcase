@@ -4,22 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OSS Showcase: Agent Skill for GitHub Project Launches</title>
-  <meta name="description" content="OSS Showcase prepares a README, reproducible demo, GitHub Pages site, release workflows, and package recipes from a working repository.">
+  <meta name="description" content="Have a working project on GitHub? Use OSS Showcase to plan a README, a demo, and a project page before you share it.">
   <link rel="canonical" href="https://ifthenelse.github.io/oss-showcase/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="OSS Showcase: Agent Skill for GitHub Project Launches">
-  <meta property="og:description" content="OSS Showcase prepares a README, reproducible demo, GitHub Pages site, release workflows, and package recipes from a working repository.">
+  <meta property="og:description" content="Have a working project on GitHub? Use OSS Showcase to plan a README, a demo, and a project page before you share it.">
   <meta property="og:url" content="https://ifthenelse.github.io/oss-showcase/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="OSS Showcase: Agent Skill for GitHub Project Launches">
-  <meta name="twitter:description" content="OSS Showcase prepares a README, reproducible demo, GitHub Pages site, release workflows, and package recipes from a working repository.">
+  <meta name="twitter:description" content="Have a working project on GitHub? Use OSS Showcase to plan a README, a demo, and a project page before you share it.">
 <meta property="og:image" content="https://ifthenelse.github.io/oss-showcase/assets/social.png">
   <meta property="og:image:alt" content="OSS Showcase and the Claude Desktop approval screen. Your code runs. Show people how.">
   <meta name="twitter:image" content="https://ifthenelse.github.io/oss-showcase/assets/social.png">
   <meta name="twitter:image:alt" content="OSS Showcase and the Claude Desktop approval screen. Your code runs. Show people how.">
   <link rel="icon" href="assets/otto-s-favicon.svg">
   <link rel="stylesheet" href="assets/showcase.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "url": "https://ifthenelse.github.io/oss-showcase/", "name": "OSS Showcase", "description": "OSS Showcase prepares a README, reproducible demo, GitHub Pages site, release workflows, and package recipes from a working repository."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "url": "https://ifthenelse.github.io/oss-showcase/", "name": "OSS Showcase", "description": "Have a working project on GitHub? Use OSS Showcase to plan a README, a demo, and a project page before you share it."}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -37,24 +37,25 @@
     <div class="hero">
       <div class="hero-copy">
         <h1>OSS Showcase</h1>
-        <p class="intro">OSS Showcase prepares a README, reproducible demo, GitHub Pages site, release workflows, and package recipes from a working repository.</p>
+        <p class="intro">Your code works. Now you need to show people what it does.</p>
+        <p>OSS Showcase helps your coding assistant read your GitHub project, pick a real example, and plan a README, a demo, and a project page. You choose what to work on and edit the drafts before sharing.</p>
         <section id="quickstart" aria-labelledby="install-heading">
           <h2 id="install-heading">Install OSS Showcase</h2>
           <p>From your project folder, run this command with Node.js and npm installed. Choose your agent when prompted. The bundled generator requires Python 3.10 or later.</p>
           <pre tabindex="0"><code>npx skills add ifthenelse/oss-showcase --skill oss-showcase</code></pre>
-          <p>Run $oss-showcase in Codex or /oss-showcase in Claude Code. In GitHub Copilot, ask it to use OSS Showcase in the current project. It starts with an ordered plan.</p>
+          <p>Run $oss-showcase in Codex or /oss-showcase in Claude Code. In GitHub Copilot, ask it to use OSS Showcase in the current project. You’ll see a plan and decide whether to start the first step.</p>
         </section>
       </div>
       <section class="demo" id="demo" aria-labelledby="demo-heading">
         <h2 id="demo-heading">Watch the first decision</h2>
-        <figure><video controls muted playsinline preload="none" aria-label="OSS Showcase guided plan and first approval in Codex CLI, Claude Code CLI, and Claude Desktop" poster="assets/showcase-demo-poster.png" src="assets/showcase-demo.mp4"></video><figcaption>The 58-second recording shows the real clients giving a plan for the synthetic Task Counter project and pausing at the first decision.</figcaption></figure>
+        <figure><video controls muted playsinline preload="none" aria-label="OSS Showcase guided plan and first approval in Codex CLI, Claude Code CLI, and Claude Desktop" poster="assets/showcase-demo-poster.png" src="assets/showcase-demo.mp4"></video><figcaption>In this 58-second clip, Codex and Claude read a small example project, suggest what to prepare, and pause for a decision.</figcaption></figure>
       </section>
     </div>
     <div class="answers">
-<section><h2>What is OSS Showcase?</h2><p>OSS Showcase is an Agent Skill for maintainers preparing a GitHub project launch. It uses repository files, examples, and tests to plan a README, reproducible demo, static Pages site, and channel drafts.</p></section>
-    <section><h2>What happens before the first edit?</h2><p>OSS Showcase proposes an ordered plan and asks how you want to proceed. Approve one step, approve the remaining eligible local steps, or skip the current step. The handoff records unfinished work. Public publishing requires a separate confirmation.</p></section>
-    <section id="distribution"><h2>Which workflows and packages can it prepare?</h2><p>OSS Showcase drafts manual GitHub Release and GitHub Pages workflows where they are missing. It can also prepare Homebrew recipes for macOS and Linux, a MacPorts Portfile for macOS, and Scoop and Chocolatey recipes for Windows. Recipes use verified release archives and checksums. Working package manager commands come first in the generated README.</p><p><a href="https://github.com/ifthenelse/oss-showcase/blob/main/references/packages.md">Package recipe formats and requirements</a></p></section>
-    <section><h2>Which files reach GitHub Pages?</h2><p>A Python generator builds static HTML, CSS, and a sitemap. The validator stages the files listed in the public manifest and rejects content that differs from the reviewed hashes. The handoff and private notes stay outside the Pages artifact.</p></section>
+<section><h2>When is it useful?</h2><p>Use it when you can already run your project and still need to show someone how to try it. It also helps when a new release changes the instructions, demo, and site. For a quick README draft on its own, a single prompt may be enough.</p></section>
+    <section><h2>What happens before the first edit?</h2><p>Your assistant shows you a plan first. Choose the steps you need, then review and edit the drafts. The skill records where you left off. Posting or deploying takes a separate approval.</p></section>
+    <section id="distribution"><h2>What if I also need to release the project?</h2><p>OSS Showcase can prepare a GitHub Release or Pages workflow if one is missing. For projects that ship downloadable binaries, it can draft the files needed for Homebrew, MacPorts, Scoop, and Chocolatey. It puts tested package manager commands first in the README once a package is available.</p><p><a href="https://github.com/ifthenelse/oss-showcase/blob/main/references/packages.md">Package recipe formats and requirements</a></p></section>
+    <section><h2>Which files reach GitHub Pages?</h2><p>The Pages build includes only the public files you reviewed. The skill checks those files before deployment and keeps the private planning notes out of the site.</p></section>
     </div>
     <p>See the <a href="https://github.com/ifthenelse/oss-showcase/blob/main/references/execution.md#guided-workflow">approval rules</a>,
       <a href="https://github.com/ifthenelse/oss-showcase/blob/main/.agents/showcase/demo/README.md">demo recipe</a>, and

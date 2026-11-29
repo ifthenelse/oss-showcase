@@ -2,22 +2,30 @@
 
 # OSS Showcase
 
-**Your code runs. Give people a quickstart, a demo, and a project site they can trust.**
+**Your code works. Now you need to show people what it does.**
 
-OSS Showcase is an Agent Skill for maintainers with a working GitHub project. It reads the repo, checks claims against code and tests, and proposes a plan you can review before it changes files.
+I built OSS Showcase because I kept getting my code to work and putting it on GitHub, then getting stuck on how to tell people about it. I still had to pick a demo, write the instructions, put up a page, and figure out where to share it. I wanted a set of steps I could reuse for the next project.
+
+OSS Showcase is a set of instructions and tools your coding assistant can use. It reads your project and proposes a plan. From there, it can help you write the README, make a demo from a real example, and prepare a project page. You choose what to work on, edit the drafts, and decide what to publish.
 
 [![CI](https://github.com/ifthenelse/oss-showcase/actions/workflows/ci.yml/badge.svg)](https://github.com/ifthenelse/oss-showcase/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/ifthenelse/oss-showcase)](https://github.com/ifthenelse/oss-showcase/releases/latest)
 [![License: MIT](https://img.shields.io/github/license/ifthenelse/oss-showcase)](LICENSE)
 
-[Features](#features) · [Install](#install) · [Quickstart](#quickstart) · [Demo](#demo) · [Usage](#usage) · [Distribution](#distribution) · [Contribute](#contribute)
+[When to use it](#when-to-use-it) · [What it helps with](#features) · [Install](#install) · [Quickstart](#quickstart) · [Demo](#demo) · [Usage](#usage) · [Distribution](#distribution) · [Contribute](#contribute)
+
+## When to use it
+
+Use it when someone can already run your code and you still need to explain what it does or how to try it. Use it again when a release changes the way people install or use the project and several materials need updating. If you only need a quick README draft, a single prompt may be enough.
+
+For example, if you've built a command line tool, start with one command and a sample of its output. The README can show how to run it, the demo can show what happens, and the project page can link people to those instructions.
 
 ## Features
 
-- **README, demo and project site.** Ground the quickstart and feature claims in repository files and tests. Record a reproducible demo and stage a static site for GitHub Pages.
+- **README, demo and project site.** Use real commands and examples from the project. Show the same example in the instructions, the demo, and a page people can visit.
 - **Release workflows.** Prepare manual GitHub Release and Pages workflows when the target repository needs them. Reuse existing release and deployment paths.
 - **Package recipes.** Draft Homebrew, MacPorts, Scoop and Chocolatey recipes from verified release archives. Put verified package manager commands first in the generated README.
-- **Launch planning.** Research alternatives, choose channels, and draft posts and a calendar for review.
+- **Launch planning.** Work out who might use the project, how to describe it, and where to share it. Review any draft announcements before posting.
 
 ## Install
 
@@ -41,7 +49,7 @@ Open an agent session in the project you want to showcase.
 | Claude Code | `/oss-showcase` |
 | GitHub Copilot or another compatible agent | “Use OSS Showcase on this repository.” |
 
-Give the agent the package path in a monorepo and the public site URL if you know it. The first result is an ordered plan for your repository and a prompt for the first step. The [Task Counter demo](#demo) shows that interaction.
+Give the agent the package path in a monorepo and the public site URL if you know it. The first thing you see is a plan for your project and a choice about the first step. For example, say “Use OSS Showcase to help me get this repo ready to share. Start with the README and a demo.” The [Task Counter demo](#demo) shows that interaction.
 
 ## Demo
 
@@ -51,14 +59,13 @@ On a tiny synthetic Python CLI, Codex CLI and Claude Code CLI propose a showcase
 
 [See both terminal GIFs on a fictional project](.agents/showcase/demo/rizz-goblin-panic-button/README.md).
 
-## Guided showcase workflow
+## How it works
 
-1. **Find the angle.** Identify the audience, compare alternatives, and choose a message the code can support. [Market discovery](references/research.md)
-2. **Make it tangible.** Set the visual direction, prepare the README, and record a real run on a safe fixture. [Branding](references/branding.md) · [Demo recording](references/demo.md)
-3. **Stage the project site.** Generate HTML, CSS, and a sitemap with bundled Python tools. Verify copy, discovery metadata, and the files allowed into the Pages build. [Generation](references/state.md) · [SEO, GEO, and AEO](references/publishing.md#discovery)
-4. **Plan the announcement.** Pick channels and dates, draft the posts, and verify the live site before sending traffic. [Launch distribution](references/distribution.md)
+1. **Pick what to show.** Decide who the project is for and choose a real example from the code, docs, or tests.
+2. **Prepare the materials.** Start from the README and demo, then add a project page or draft an announcement if you need one.
+3. **Review before sharing.** Edit the drafts and check the steps someone will follow to try the project. The assistant can propose edits for a README or site you already maintain. Publishing takes a separate approval.
 
-Use **Accept once** for one local step, **Always accept** for the remaining eligible local steps, or **Cancel** to skip the current step. Tasks appear in the client when supported. The handoff tracks unfinished work, and deploys and posts require separate confirmation. Existing project files stay read-only unless the skill can verify that it created them and they still match its last write. Existing project logic and workflows stay read-only. [Execution and approvals](references/execution.md)
+[How approvals work](references/execution.md#guided-workflow) · [Demo guide](references/demo.md) · [Launch planning](references/distribution.md)
 
 ## Usage
 

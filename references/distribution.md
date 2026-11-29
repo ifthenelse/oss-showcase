@@ -1,5 +1,7 @@
 # Launch planning
 
+Start with a working project and one example someone can try. Explain what it does and why you built it in the maintainer’s own words. Use the planning steps below when the maintainer also wants help deciding where, when, and how to share it.
+
 For apps and CLIs, run [package distribution](packages.md) in parallel with preparation after the release is verified.
 
 Use stage 10 in [stage routing](stages.md) and start from `templates/launch.md`. Draft the calendar after [market discovery](research.md) and the [landing copy and discovery review](publishing.md#discovery). Verify the release, public link, quickstart and demo. If a check is incomplete, name the gap and keep dependent dates tentative. Put website QA and approved deployment before sending traffic.
