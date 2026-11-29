@@ -11,6 +11,14 @@ The skill builds the same static documentation page for every host. Give it the 
 | [Azure Repos](https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/azure-static-web-app-v0?view=azure-pipelines) | Azure Static Web Apps | `azure-pipelines.yml` |
 | [SourceForge](https://sourceforge.net/p/forge/documentation/Project%20Web%20Services/) | SourceForge Project Web, with [Jenkins](https://www.jenkins.io/doc/book/pipeline/) running the pipeline | `Jenkinsfile` |
 
+## Try it from your repository
+
+Ask your assistant to use OSS Showcase to prepare the documentation site and show you the pipeline before publishing. Include your repository URL and the public site URL you confirmed in the host's settings. For example:
+
+> Use OSS Showcase to prepare a documentation site for my GitLab project. The site address from GitLab Pages is https://example.gitlab.io/my-project/. Show me the site and the GitLab pipeline for review.
+
+The skill drafts the site locally. Read the table above for the pipeline file to look for and the host instructions below for what to set up before running it.
+
 ## Generate and review
 
 The generator selects the provider from a known repository hostname. For a self-hosted GitLab instance, set `"site_deployment": {"provider": "gitlab"}` in the project facts. The accepted provider names are `github`, `gitlab`, `bitbucket`, `codeberg`, `azure`, `sourceforge`, and `none`. Use `none` to generate just the site. Unknown hosts also generate just the site until a provider is chosen.
