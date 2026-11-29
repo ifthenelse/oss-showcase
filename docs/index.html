@@ -3,23 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>OSS Showcase: Agent Skill for GitHub Project Launches</title>
-  <meta name="description" content="Have a working project on GitHub? Use OSS Showcase to plan a README, a demo, and a project page before you share it.">
+  <title>OSS Showcase | Get Your Open Source Project Ready to Share</title>
+  <meta name="description" content="Turn a working open source project into a README, demo, and project site. Prepare release workflows and get ready to ask for feedback.">
   <link rel="canonical" href="https://ifthenelse.github.io/oss-showcase/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="OSS Showcase: Agent Skill for GitHub Project Launches">
-  <meta property="og:description" content="Have a working project on GitHub? Use OSS Showcase to plan a README, a demo, and a project page before you share it.">
+  <meta property="og:title" content="OSS Showcase | Get Your Open Source Project Ready to Share">
+  <meta property="og:description" content="Turn a working open source project into a README, demo, and project site. Prepare release workflows and get ready to ask for feedback.">
   <meta property="og:url" content="https://ifthenelse.github.io/oss-showcase/">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="OSS Showcase: Agent Skill for GitHub Project Launches">
-  <meta name="twitter:description" content="Have a working project on GitHub? Use OSS Showcase to plan a README, a demo, and a project page before you share it.">
-<meta property="og:image" content="https://ifthenelse.github.io/oss-showcase/assets/social.png">
+  <meta name="twitter:title" content="OSS Showcase | Get Your Open Source Project Ready to Share">
+  <meta name="twitter:description" content="Turn a working open source project into a README, demo, and project site. Prepare release workflows and get ready to ask for feedback.">
+  <meta property="og:image" content="https://ifthenelse.github.io/oss-showcase/assets/social.png">
   <meta property="og:image:alt" content="OSS Showcase and the Claude Desktop approval screen. Your code runs. Show people how.">
   <meta name="twitter:image" content="https://ifthenelse.github.io/oss-showcase/assets/social.png">
   <meta name="twitter:image:alt" content="OSS Showcase and the Claude Desktop approval screen. Your code runs. Show people how.">
   <link rel="icon" href="assets/otto-s-favicon.svg">
   <link rel="stylesheet" href="assets/showcase.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "url": "https://ifthenelse.github.io/oss-showcase/", "name": "OSS Showcase", "description": "Have a working project on GitHub? Use OSS Showcase to plan a README, a demo, and a project page before you share it."}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "url": "https://ifthenelse.github.io/oss-showcase/", "name": "OSS Showcase", "description": "Turn a working open source project into a README, demo, and project site. Prepare release workflows and get ready to ask for feedback."}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -30,6 +30,7 @@
       <a href="#demo">Demo</a>
       <a href="#hosting">Site hosting</a>
       <a href="#distribution">Distribution</a>
+      <a href="#feedback">Feedback</a>
       <a href="https://github.com/ifthenelse/oss-showcase">Repository</a>
       <a href="https://github.com/ifthenelse/oss-showcase/releases/latest">Latest release</a>
     </nav>
@@ -39,7 +40,7 @@
       <div class="hero-copy">
         <h1>OSS Showcase</h1>
         <p class="intro">Your code works. Now you need to show people what it does.</p>
-        <p>OSS Showcase helps your coding assistant read your GitHub project, pick a real example, and plan a README, a demo, and a project page. You choose what to work on and edit the drafts before sharing.</p>
+        <p>Tell your coding assistant what made you build the project and show it one real example. OSS Showcase uses that to draft a README, demo, and project page. Pick the steps you need and edit what the assistant prepares.</p>
         <section id="quickstart" aria-labelledby="install-heading">
           <h2 id="install-heading">Install OSS Showcase</h2>
           <p>From your project folder, run this command with Node.js and npm installed. Choose your agent when prompted. The bundled generator requires Python 3.10 or later.</p>
@@ -53,8 +54,11 @@
       </section>
     </div>
     <div class="answers">
-<section><h2>When is it useful?</h2><p>Use it when you can already run your project and still need to show someone how to try it. It also helps when a new release changes the instructions, demo, and site. For a quick README draft on its own, a single prompt may be enough.</p></section>
-    <section><h2>What happens before the first edit?</h2><p>Your assistant shows you a plan first. Choose the steps you need, then review and edit the drafts. The skill records where you left off. Posting or deploying takes a separate approval.</p></section>
+    <section>
+      <h2>When is it useful?</h2>
+      <p>Use it when your code already runs and you still need to show someone how to try it. For a quick README draft on its own, a single prompt may be enough.</p>
+    </section>
+    <section><h2>What happens before the first edit?</h2><p>Your assistant shows you a plan first. Choose the steps you need, from finding your audience and shaping the visual identity to writing the docs and planning where to share them. The skill records where you left off. Posting or deploying takes a separate approval.</p></section>
     <section id="hosting">
       <h2>Where can I host the project site?</h2>
       <p>Use GitHub Pages, GitLab Pages, the Bitbucket Cloud workspace site, or Codeberg Pages. For Azure Repos, use Azure Static Web Apps. For SourceForge, use Project Web with Jenkins to run the publishing steps.</p>
@@ -62,6 +66,16 @@
       <p><a href="https://github.com/ifthenelse/oss-showcase/blob/main/references/site-hosting.md">Setup instructions for each host</a></p>
     </section>
     <section id="distribution"><h2>What if I also need to release the project?</h2><p>OSS Showcase can prepare a GitHub Release workflow if one is missing. For projects that ship downloadable binaries, it can draft the files needed for Homebrew, MacPorts, Scoop, and Chocolatey. It puts tested package manager commands first in the README once a package is available.</p><p><a href="https://github.com/ifthenelse/oss-showcase/blob/main/references/packages.md">Package recipe formats and requirements</a></p></section>
+    <section id="feedback">
+      <h2>Where can I ask for feedback?</h2>
+      <p>OSS Showcase can suggest communities that fit your project and draft a post about why you built it, what people can try, and what you’d like to learn. For Reddit, it checks the rules and whether the account you’ll post from has already joined. You approve the post before it goes live.</p>
+      <p><a href="https://github.com/ifthenelse/oss-showcase/blob/main/references/reddit-feedback.md">Reddit communities by project type</a></p>
+    </section>
+    <section id="refresh">
+      <h2>What happens when my project changes?</h2>
+      <p>Use refresh to compare the current project with the README, demo, site, and launch drafts you need. You’ll see what’s missing, what needs an edit, and what you can keep. Before starting a release or site workflow, the assistant checks whether that delivery already went live.</p>
+      <p><a href="https://github.com/ifthenelse/oss-showcase/blob/main/references/modes.md">See the ways to use OSS Showcase</a></p>
+    </section>
     <section><h2>Which files reach the public site?</h2><p>The build includes only the public files you reviewed. The skill checks those files before deployment and keeps the private planning notes out of the site.</p></section>
     </div>
     <p>See the <a href="https://github.com/ifthenelse/oss-showcase/blob/main/references/execution.md#guided-workflow">approval rules</a>,

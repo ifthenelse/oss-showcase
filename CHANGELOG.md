@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 (2026-11-29)
+
+- Lead public copy with a real need, shortlist Reddit feedback communities, and check membership before posting.
+- Compare expected outputs on refresh, check release and site history before dispatch, and brief specialist agents with only the context they need.
+- Explain launch feedback, refresh, and publication checks in the README, reference guides, and project site.
+- Keep maintainer names out of newly drafted README copy while preserving existing attribution.
+
 ## 0.3.0 (2026-11-29)
 
 - Add documentation site pipelines for GitLab, Bitbucket, Codeberg, Azure Repos and SourceForge.
@@ -9,8 +16,6 @@
 - Explain when to use OSS Showcase, what happens on the first run, and how to prepare materials for sharing. Cover requirements, workflows, and package recipes in the README and site.
 - Clarify the full workflow in the README and skill description.
 - Assign specialist roles to documentation, demos, review, release, and social outreach.
-- Lead public copy with a real need, shortlist Reddit feedback communities, and check membership before posting.
-- Compare expected outputs on refresh, check release and site history before dispatch, and brief specialist agents with only the context they need.
 
 ## 0.2.2 (2026-11-27)
 

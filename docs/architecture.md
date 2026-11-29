@@ -19,6 +19,6 @@ OSS Showcase helps maintainers get a working repository ready to share. The inst
 | `.agents/showcase/public.json` | The allowlist and hashes for reviewed Pages files. The validator stages the matching public files. |
 | `.agents/showcase/launch/` and `docs/HANDOFF.md` | Channel choices, calendar, drafts, and the approval and progress record. Keep these out of the Pages artifact. |
 
-[Stage fingerprints](../references/state.md#refresh-plan) detect reviewed input changes. A changed research memo prompts brand and launch review. A changed landing prompts launch review. The agent resolves those decisions through the [guided workflow](../references/execution.md#guided-workflow).
+[Refresh](../references/state.md#refresh-plan) compares the last verified inputs and expected outputs with the current project. Stage fingerprints help identify which inputs changed. The host agent checks whether expected artifacts are missing or stale before proposing a patch. A changed research memo prompts brand and launch review. A changed landing prompts launch review. The agent resolves those decisions through the [guided workflow](../references/execution.md#guided-workflow).
 
 See [contributing checks](../CONTRIBUTING.md#verification), the [threat model](security/threat-model.md) and [release operations](deployment.md).

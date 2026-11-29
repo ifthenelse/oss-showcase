@@ -11,13 +11,13 @@ The Release workflow runs on manual dispatch. A maintainer chooses the version a
 ## Publish and recover
 
 1. Include `version.txt` and its matching dated `CHANGELOG.md` entry in the PR that prepares the next stable version. Wait for CI to pass, then merge.
-2. In **Actions → Release → Run workflow**, select `main` and dispatch. The workflow verifies the selected commit, creates its matching `v` tag and publishes the GitHub Release with that version's changelog section and standard source archives.
+2. Check the release and workflow history for that exact version. If it was already published at the intended commit, reuse it. If the version points to a different commit, resolve the mismatch before dispatch. In **Actions → Release → Run workflow**, select `main` and dispatch. The workflow verifies the selected commit, creates its matching `v` tag and publishes the GitHub Release with that version's changelog section and standard source archives.
 3. Verify the release tag points to the commit shown in the workflow run and its archive includes the skill, references, scripts and templates.
 4. If publishing fails after tagging, check whether the release exists and rerun the original workflow if needed. The workflow can reuse a tag at the same commit. For a bad published release, fix the change and publish a new version.
 
 ## Deploy the OSS Showcase site
 
-In **Settings → Pages → Build and deployment**, select **GitHub Actions** as the source. Then use **Actions → Deploy GitHub Pages → Run workflow**, select `main`, and dispatch. The workflow validates and publishes the allowlisted static bundle. The release workflow remains a separate manual operation.
+In **Settings → Pages → Build and deployment**, select **GitHub Actions** as the source. Compare the reviewed public manifest for the selected commit with the last successful Pages deployment. Reuse the live deployment if it already contains those files. Otherwise, use **Actions → Deploy GitHub Pages → Run workflow**, select `main`, and dispatch. The workflow validates and publishes the allowlisted static bundle. Verify the live homepage and its assets after the run succeeds. The release workflow remains a separate manual operation.
 
 ## Publish a target project's showcase
 
