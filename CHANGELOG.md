@@ -5,6 +5,7 @@
 - Draft missing on-demand GitHub Release and Pages workflows while preserving existing delivery paths.
 - Generate Homebrew, MacPorts, Scoop and Chocolatey recipes for verified portable release archives.
 - Present verified package manager installation commands before download and source instructions in generated READMEs.
+- Expand the README and project site with requirements, usage, workflows and package recipe support.
 
 ## 0.2.2 (2026-11-27)
 
@@ -34,4 +35,4 @@ Initial release of OSS Showcase, an Agent Skill for preparing a project's public
 - Use `publish` for an approved GitHub Pages deployment and verify its HTTPS URL before updating the repository homepage.
 - Install with the skills CLI, or use the shell installer to copy the skill's resources without checkout metadata and local dotfiles.
 
-See the [quickstart and supported modes](https://github.com/ifthenelse/oss-showcase#installation) and the [project site](https://ifthenelse.github.io/oss-showcase/).
+See the [quickstart and supported modes](https://github.com/ifthenelse/oss-showcase#install) and the [project site](https://ifthenelse.github.io/oss-showcase/).
