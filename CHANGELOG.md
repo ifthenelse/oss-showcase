@@ -7,6 +7,7 @@
 - Generate Homebrew, MacPorts, Scoop and Chocolatey recipes for verified portable release archives.
 - Present verified package manager installation commands before download and source instructions in generated READMEs.
 - Explain when to use OSS Showcase, what happens on the first run, and how to prepare materials for sharing. Cover requirements, workflows, and package recipes in the README and site.
+- Assign specialist roles to documentation, demos, review, release, and social outreach.
 
 ## 0.2.2 (2026-11-27)
 
