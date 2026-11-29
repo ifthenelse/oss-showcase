@@ -53,4 +53,6 @@ Enable Project Web and confirm the public project URL. Configure an external Jen
 
 ## Verify after approved publication
 
+[Check the version and existing deployment](publishing.md#check-before-dispatch) before starting the host pipeline.
+
 Check the pipeline result, the HTTPS page, its canonical address and sitemap, and an asset or demo. Check repository pages under a subpath at their full URL. Record the live address and publish status.

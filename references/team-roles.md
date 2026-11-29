@@ -4,7 +4,7 @@ The developer advocate coordinates the work. Start with the maintainer's reason 
 
 For each requested stage, use its lead role in [stage routing](stages.md). Use a reviewer when a distinct check is needed. Give the reviewer the intended audience, the draft, and the checks to make. For example, a technical writer explains the first successful command and a documentation QA reviewer follows those steps in a clean project.
 
-If the host and user authorize delegation, hand each specialist a short brief with:
+If the host and user authorize delegation, give each specialist a [short brief](agent-briefs.md) with:
 
 - The role, the audience, the exact task, and the expected output.
 - The project files and evidence to use, the language, and one sample of the maintainer's voice where available.

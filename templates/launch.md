@@ -18,6 +18,8 @@ Schedule landing QA and deployment before launch traffic. Include a review windo
 
 ## Channel drafts
 
+For each draft record the real need, what the product helps someone do, and the example that proves it. For Reddit feedback, record the rule link and whether the posting account already joined the community.
+
 Link the exact copy and media for each channel. Include required fields, affiliation or flair, and any venue-specific format checks.
 
 ## Measurement
