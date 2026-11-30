@@ -1,6 +1,6 @@
 # Record the guided walkthrough
 
-Create a disposable Git repository on `main`, copy [task_counter.py](task_counter.py) to its root, and add a README that identifies it as a synthetic CLI. Install OSS Showcase into that project using the [installation instructions](../../../README.md#install). To record a development commit, use a checkout of that commit as the installation source.
+Create a disposable Git repository on `main`, copy [task_counter.py](task_counter.py) to its root, and add a README that identifies it as a synthetic CLI. Install OSS Showcase into that project using the [installation instructions](../../../README.md#installation). To record a development commit, use a checkout of that commit as the installation source.
 
 Open the project in the client being recorded. Use read-only permissions or plan mode. In Codex, start the prompt with `$oss-showcase`. In Claude Code, select `/oss-showcase`. Ask for a guided plan for the synthetic Task Counter, the first confirmation, and a pause. Request no file changes or remote probes.
 

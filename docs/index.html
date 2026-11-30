@@ -26,6 +26,7 @@
   <header class="wrap">
     <div class="site-brand"><img class="logo" src="assets/otto-s.svg" alt=""><span>OSS Showcase</span></div>
     <nav aria-label="Primary">
+      <a href="#installation">Installation</a>
       <a href="#quickstart">Quickstart</a>
       <a href="#demo">Demo</a>
       <a href="#hosting">Site hosting</a>
@@ -41,18 +42,49 @@
         <h1>OSS Showcase</h1>
         <p class="intro">Your code works. Now you need to show people what it does.</p>
         <p>Tell your coding assistant what made you build the project and show it one real example. OSS Showcase uses that to draft a README, demo, and project page. Pick the steps you need and edit what the assistant prepares.</p>
-        <section id="quickstart" aria-labelledby="install-heading">
-          <h2 id="install-heading">Install OSS Showcase</h2>
-          <p>From your project folder, run this command with Node.js and npm installed. Choose your agent when prompted. The bundled generator requires Python 3.10 or later.</p>
-          <pre tabindex="0"><code>npx skills add ifthenelse/oss-showcase --skill oss-showcase</code></pre>
-          <p>Run $oss-showcase in Codex or /oss-showcase in Claude Code. In GitHub Copilot, ask it to use OSS Showcase in the current project. You’ll see a plan and decide whether to start the first step.</p>
-        </section>
       </div>
       <section class="demo" id="demo" aria-labelledby="demo-heading">
         <h2 id="demo-heading">Watch the first decision</h2>
         <figure><video controls muted playsinline preload="none" aria-label="OSS Showcase guided plan and first approval in Codex CLI, Claude Code CLI, and Claude Desktop" poster="assets/showcase-demo-poster.png" src="assets/showcase-demo.mp4"></video><figcaption>In this 58-second clip, Codex and Claude read a small example project, suggest what to prepare, and pause for a decision.</figcaption></figure>
       </section>
     </div>
+    <section id="installation" aria-labelledby="install-heading">
+      <h2 id="install-heading">Installation</h2>
+      <p>The bundled generator and site validator require Python 3.10 or later. Demo recording and publishing can require additional tools or authenticated services.</p>
+      <ol>
+        <li>
+          <h3>Skills CLI on macOS, Linux, and Windows</h3>
+          <p>Install Node.js and npm, then run this from the project you want to showcase. Choose your agent when prompted. Add <code>--global</code> to install for your user account instead.</p>
+          <pre tabindex="0"><code>npx skills add ifthenelse/oss-showcase --skill oss-showcase</code></pre>
+        </li>
+        <li>
+          <h3>Release archive on macOS, Linux, and Windows with WSL</h3>
+          <p>Download and extract the source archive from the <a href="https://github.com/ifthenelse/oss-showcase/releases/latest">latest GitHub release</a>. Run this from the extracted directory.</p>
+          <pre tabindex="0"><code>sh scripts/install.sh</code></pre>
+          <p>The installer copies the skill to <code>~/.agents/skills/oss-showcase/</code> and links it for Claude Code. On Windows, run it inside WSL for agents running there.</p>
+        </li>
+        <li>
+          <h3>Git checkout on macOS, Linux, and Windows</h3>
+          <pre tabindex="0"><code>git clone https://github.com/ifthenelse/oss-showcase.git</code></pre>
+          <p>On macOS, Linux, or WSL, run <code>sh scripts/install.sh</code> from the checkout. With Node.js and npm available, run the following from the project you want to showcase and replace the example path with the absolute path to the checkout or an extracted release. Check out a release tag first if you need a specific version.</p>
+          <pre tabindex="0"><code>npx skills add "/path/to/oss-showcase" --skill oss-showcase</code></pre>
+        </li>
+        <li>
+          <h3>Manual copy on macOS, Linux, and Windows</h3>
+          <p>From the release archive or checkout, copy <code>SKILL.md</code>, <code>LICENSE</code>, <code>agents/</code>, <code>references/</code>, <code>scripts/</code>, <code>templates/</code>, and <code>docs/assets/</code> into the appropriate directory in your project. Keep the same directory structure.</p>
+          <ul>
+            <li>Codex: <code>.agents/skills/oss-showcase/</code></li>
+            <li>Claude Code: <code>.claude/skills/oss-showcase/</code></li>
+            <li>GitHub Copilot: <code>.github/skills/oss-showcase/</code></li>
+          </ul>
+          <p>For other agents, use the skill folder documented by that agent.</p>
+        </li>
+      </ol>
+    </section>
+    <section id="quickstart" aria-labelledby="quickstart-heading">
+      <h2 id="quickstart-heading">Quickstart</h2>
+      <p>Run <code>$oss-showcase</code> in Codex or <code>/oss-showcase</code> in Claude Code. In GitHub Copilot, ask it to use OSS Showcase in the current project. You’ll see a plan and decide whether to start the first step.</p>
+    </section>
     <div class="answers">
     <section>
       <h2>When is it useful?</h2>

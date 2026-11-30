@@ -23,6 +23,10 @@ Use the supported search and answer intents from the [market memo](research.md).
 
 [Google AI Search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) · [Bing AI Performance](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/)
 
+## Verify installation instructions
+
+Before publishing a README, project site, or release notes that advertise installation methods, check the [installation evidence for the specific release](state.md#verify-installation-for-publication). Reuse matching passing results, run uncovered checks, and leave failed or unverified combinations out of the published instructions until they pass.
+
 ## Check before dispatch
 
 Before starting any release or site pipeline, read the release record, workflow runs, and deployment history for the exact repository, version or tag, and target. Match the commit or reviewed public manifest when the host provides it. For an unversioned site, use the approved source ref or public manifest to identify the delivery. Check each delivery independently. A published release does not confirm that the site was deployed.
