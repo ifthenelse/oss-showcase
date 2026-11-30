@@ -14,6 +14,14 @@ Include an Installation section in the README and public project site when peopl
 
 Use measured adoption to put the most used method first when available. Otherwise use the conventional order for that project and audience. For apps and CLIs, put verified package manager commands before standalone archives and source builds. For agent skills, start with the documented installer or CLI. Put fallback paths last. Draft recipes and proposed channels belong in the release plan until they are available and verified. Use the same coverage and ordering on both public surfaces. For projects with only a hosted entry point, document how to access it.
 
+### Verify installation for publication
+
+Check each method in the Installation section against the exact release or ref the instructions describe. Reuse a previous passing result for the same version, install steps, artifact or channel, and advertised platform or architecture if those inputs still match. A check on the default branch, an older version, or a different environment does not cover a new release. Record the release, resolved artifact or commit, method, platform and architecture, commands, result, and evidence in the handoff or existing release record. Include a CI run link when available.
+
+For each uncovered combination, follow the proposed installation steps in a clean test environment and check that the installed product starts or completes its documented first task. Use the actual package or download for the selected version. When a channel only becomes available after release, keep its installation instructions pending until you can test that channel. Mark missing environments or access as unverified and report the specific gap.
+
+Keep failed and unverified entries out of the published Installation section for the affected platforms. Continue with the verified entries. For a confirmed failure, search the target project's GitHub issues for an existing match and reuse its URL. If none exists, open an issue when authorized. Include the release, method, platform and architecture, reproduction steps, expected and actual results, and relevant sanitized logs or CI links. Report the issue URL in the handoff. If GitHub Issues is unavailable or authorization is pending, retain the issue draft and report the blocker. A missing test runner is a verification gap.
+
 ## Refresh plan
 
 Start with a delta. Identify the last verified ref or stored stage fingerprints and compare them with the current code, docs, and configuration. Then inventory the expected README, demo, site, and release or launch outputs for the requested profile and scope. Record each missing or outdated output, the changed source or requirement behind it, and the smallest patch. List verified outputs that can be reused. If a baseline is missing, record it as unknown and compare against the current evidence instead.

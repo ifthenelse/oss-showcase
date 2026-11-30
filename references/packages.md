@@ -57,7 +57,7 @@ python3 "$showcase_skill/scripts/showcase.py" packages --dry-run
 python3 "$showcase_skill/scripts/showcase.py" packages
 ```
 
-Recipes are generated under `.agents/showcase/launch/packages/<manager>/`, independently of the site. The generator uses the recorded checksums offline. It does not fetch assets, publish packages or modify a packaging repository. When a maintainer has edited a recipe, create a separate draft for comparison. Keep package commands out of public installation guidance until the claimed package is available and the install command is verified.
+Recipes are generated under `.agents/showcase/launch/packages/<manager>/`, independently of the site. The generator uses the recorded checksums offline. It does not fetch assets, publish packages or modify a packaging repository. When a maintainer has edited a recipe, create a separate draft for comparison. Keep package commands out of public installation guidance until the claimed package is available and the install command is verified for the exact release and platform using the [installation checks](state.md#verify-installation-for-publication).
 
 ## Verify and submit
 
