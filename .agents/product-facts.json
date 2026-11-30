@@ -7,7 +7,7 @@
   "site_url": "https://ifthenelse.github.io/oss-showcase/",
   "lang": "en",
   "labels": {
-    "quickstart": "Install OSS Showcase",
+    "quickstart": "Quickstart",
     "demo": "Watch the guided walkthrough"
   },
   "setup": "From your project folder, run this command with Node.js and npm installed. Choose your agent when prompted. The bundled generator and site validator require Python 3.10 or later.",

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1 (2026-11-30)
+
+- Document every supported installation method and platform in the README, project site, and previews. Apply the same installation review to target projects.
+
 ## 0.4.0 (2026-11-29)
 
 - Lead public copy with a real need, shortlist Reddit feedback communities, and check membership before posting.

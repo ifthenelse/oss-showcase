@@ -23,6 +23,7 @@ $schema
   <header class="wrap">
     <div class="site-brand">$logo<span>$title</span></div>
     <nav aria-label="Primary">
+      <a href="#installation">Installation</a>
       <a href="#quickstart">Quickstart</a>
       <a href="#demo">Demo</a>
       <a href="$repo">$repository</a>
@@ -34,18 +35,48 @@ $schema
       <div class="hero-copy">
         <h1>$title</h1>
         <p class="intro">$summary</p>
-        <section id="quickstart" aria-labelledby="install-heading">
-          <h2 id="install-heading">$quickstart</h2>
-          <p>$setup</p>
-          <pre tabindex="0"><code>$example</code></pre>
-          $result
-        </section>
       </div>
       <section class="demo" id="demo" aria-labelledby="demo-heading">
         <h2 id="demo-heading">Watch the first decision</h2>
         $demo
       </section>
     </div>
+    <section id="installation" aria-labelledby="install-heading">
+      <h2 id="install-heading">Installation</h2>
+      <ol>
+        <li>
+          <h3>Skills CLI on macOS, Linux, and Windows</h3>
+          <p>$setup Add <code>--global</code> to install for your user account instead.</p>
+          <pre tabindex="0"><code>$example</code></pre>
+        </li>
+        <li>
+          <h3>Release archive on macOS, Linux, and Windows with WSL</h3>
+          <p>Download and extract the source archive from the <a href="$repo/releases/latest">latest GitHub release</a>. Run this from the extracted directory.</p>
+          <pre tabindex="0"><code>sh scripts/install.sh</code></pre>
+          <p>The installer copies the skill to <code>~/.agents/skills/oss-showcase/</code> and links it for Claude Code. On Windows, run it inside WSL for agents running there.</p>
+        </li>
+        <li>
+          <h3>Git checkout on macOS, Linux, and Windows</h3>
+          <pre tabindex="0"><code>git clone $repo.git</code></pre>
+          <p>On macOS, Linux, or WSL, run <code>sh scripts/install.sh</code> from the checkout. With Node.js and npm available, run the following from the project you want to showcase and replace the example path with the absolute path to the checkout or an extracted release. Check out a release tag first if you need a specific version.</p>
+          <pre tabindex="0"><code>npx skills add "/path/to/oss-showcase" --skill oss-showcase</code></pre>
+        </li>
+        <li>
+          <h3>Manual copy on macOS, Linux, and Windows</h3>
+          <p>From the release archive or checkout, copy <code>SKILL.md</code>, <code>LICENSE</code>, <code>agents/</code>, <code>references/</code>, <code>scripts/</code>, <code>templates/</code>, and <code>docs/assets/</code> into the appropriate directory in your project. Keep the same directory structure.</p>
+          <ul>
+            <li>Codex: <code>.agents/skills/oss-showcase/</code></li>
+            <li>Claude Code: <code>.claude/skills/oss-showcase/</code></li>
+            <li>GitHub Copilot: <code>.github/skills/oss-showcase/</code></li>
+          </ul>
+          <p>For other agents, use the skill folder documented by that agent.</p>
+        </li>
+      </ol>
+    </section>
+    <section id="quickstart" aria-labelledby="quickstart-heading">
+      <h2 id="quickstart-heading">Quickstart</h2>
+      $result
+    </section>
     <div class="answers">
 $sections
     </div>

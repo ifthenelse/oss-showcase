@@ -14,7 +14,7 @@ If you need more, it can help draf the visual identity, prepare release and webs
 [![Release](https://img.shields.io/github/v/release/ifthenelse/oss-showcase)](https://github.com/ifthenelse/oss-showcase/releases/latest)
 [![License: MIT](https://img.shields.io/github/license/ifthenelse/oss-showcase)](LICENSE)
 
-[When to use it](#when-to-use-it) · [What it helps with](#features) · [Install](#install) · [Quickstart](#quickstart) · [Demo](#demo) · [Usage](#usage) · [Launch and feedback](#launch-and-feedback) · [Distribution](#distribution) · [Contribute](#contribute)
+[When to use it](#when-to-use-it) · [What it helps with](#features) · [Installation](#installation) · [Quickstart](#quickstart) · [Demo](#demo) · [Usage](#usage) · [Launch and feedback](#launch-and-feedback) · [Distribution](#distribution) · [Contribute](#contribute)
 
 ## When to use it
 
@@ -29,17 +29,51 @@ For example, if you've built a command line tool, start with one command and a s
 - **Package recipes.** Draft Homebrew, MacPorts, Scoop and Chocolatey recipes from verified release archives. Put verified package manager commands first in the generated README.
 - **Launch planning.** Work out who might use the project, how to describe it, and where to share it. Review any draft announcements before posting.
 
-## Install
+<a name="install"></a>
 
-With Node.js and npm available, run this from the project you want to showcase:
+## Installation
+
+The bundled generator and site validator require Python 3.10 or later. Demo recording and publishing can require additional tools or authenticated services.
+
+### 1. Skills CLI on macOS, Linux, and Windows
+
+Install Node.js and npm, then run this from the project you want to showcase. Choose Codex, Claude Code, GitHub Copilot, or another compatible agent when prompted. Add `--global` to install for your user account instead.
 
 ```sh
 npx skills add ifthenelse/oss-showcase --skill oss-showcase
 ```
 
-Choose Codex, Claude Code, GitHub Copilot or another compatible agent when prompted. The bundled generator and site validator require Python 3.10 or later. Demo recording and publishing may require additional tools or authenticated services, depending on the target.
+### 2. Release archive on macOS, Linux, and Windows with WSL
 
-To use a downloaded copy, unpack the [latest tagged release](https://github.com/ifthenelse/oss-showcase/releases/latest) and run `sh scripts/install.sh` from the extracted directory. The installer copies the skill into `~/.agents/skills/oss-showcase/` and creates a Claude Code link. Check the [changelog](CHANGELOG.md) and the release tag for what is available in each version.
+Download and extract the source archive from the [latest GitHub release](https://github.com/ifthenelse/oss-showcase/releases/latest). From the extracted directory, run:
+
+```sh
+sh scripts/install.sh
+```
+
+The installer copies the skill to `~/.agents/skills/oss-showcase/` and links it at `~/.claude/skills/oss-showcase/`. On Windows, run this inside WSL for agents running there. For native Windows or a custom agent folder, use the manual method below.
+
+### 3. Git checkout on macOS, Linux, and Windows
+
+Clone the repository:
+
+```sh
+git clone https://github.com/ifthenelse/oss-showcase.git
+```
+
+On macOS, Linux, or WSL, enter the checkout and run `sh scripts/install.sh`. With Node.js and npm available, run `npx skills add "/path/to/oss-showcase" --skill oss-showcase` from the project you want to showcase, replacing the example path with the absolute path to the checkout or an extracted release. Check out a release tag before installing if you need a specific version.
+
+### 4. Manual copy on macOS, Linux, and Windows
+
+Extract the [release archive](https://github.com/ifthenelse/oss-showcase/releases/latest) or use a Git checkout. In the project where you want to use the skill, create one of these directories and copy `SKILL.md` and `LICENSE` together with `agents/`, `references/`, `scripts/`, `templates/`, and `docs/assets/` into it, keeping the same directory structure.
+
+| Agent | Project directory |
+| --- | --- |
+| Codex | `.agents/skills/oss-showcase/` |
+| Claude Code | `.claude/skills/oss-showcase/` |
+| GitHub Copilot | `.github/skills/oss-showcase/` |
+
+For other agents, use the skill folder documented by that agent.
 
 ## Quickstart
 

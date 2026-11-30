@@ -1,0 +1,54 @@
+# $title
+
+$logo
+$summary
+
+[Project website]($canonical)
+
+$demo
+${package_installs}## Installation
+
+### 1. Skills CLI on macOS, Linux, and Windows
+
+$setup Add `--global` to install for your user account instead.
+
+$fence$code_language
+$example
+$fence
+
+### 2. Release archive on macOS, Linux, and Windows with WSL
+
+Download and extract the source archive from the [latest GitHub release](https://github.com/ifthenelse/oss-showcase/releases/latest). From the extracted directory, run:
+
+```sh
+sh scripts/install.sh
+```
+
+The installer copies the skill to `~/.agents/skills/oss-showcase/` and links it at `~/.claude/skills/oss-showcase/`. On Windows, run this inside WSL for agents running there. For native Windows or a custom agent folder, use the manual method below.
+
+### 3. Git checkout on macOS, Linux, and Windows
+
+Clone the repository:
+
+```sh
+git clone https://github.com/ifthenelse/oss-showcase.git
+```
+
+On macOS, Linux, or WSL, enter the checkout and run `sh scripts/install.sh`. With Node.js and npm available, run `npx skills add "/path/to/oss-showcase" --skill oss-showcase` from the project you want to showcase, replacing the example path with the absolute path to the checkout or an extracted release. Check out a release tag before installing if you need a specific version.
+
+### 4. Manual copy on macOS, Linux, and Windows
+
+Extract the [release archive](https://github.com/ifthenelse/oss-showcase/releases/latest) or use a Git checkout. In the project where you want to use the skill, create one of these directories and copy `SKILL.md` and `LICENSE` together with `agents/`, `references/`, `scripts/`, `templates/`, and `docs/assets/` into it, keeping the same directory structure.
+
+| Agent | Project directory |
+| --- | --- |
+| Codex | `.agents/skills/oss-showcase/` |
+| Claude Code | `.claude/skills/oss-showcase/` |
+| GitHub Copilot | `.github/skills/oss-showcase/` |
+
+For other agents, use the skill folder documented by that agent.
+
+## Quickstart
+
+$result
+$sections
