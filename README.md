@@ -4,11 +4,11 @@
 
 **Your code works. Now you need to show people what it does.**
 
-I built OSS Showcase because I kept getting my code to work and putting it on GitHub, then getting stuck on how to tell people about it. I still had to pick a demo, write the instructions, put up a page, and figure out where to share it. I wanted a set of steps I could reuse for the next project.
+I built OSS Showcase because I kept getting my code to work and putting it on GitHub, then getting stuck on how to tell people about it. I still had to screenscast a demo, write the instructions or develop a setup wizard, put up a public presentation page, and figure out where to share it. I wanted a set of steps I could reuse for the next project.
 
 OSS Showcase helps your coding assistant take a working open source project from “the code runs” to “here's how to try it.” It reads your repo, helps you work out who it's for and how to describe it, and uses a real example to prepare a README, a demo, and a project site.
 
-If you need more, it can help with the visual identity, prepare release and website workflows, draft package manager recipes, and draft announcements and pick communities for feedback. When the project changes, it checks which materials need updating. It starts with a plan. You choose the steps, edit the drafts, and approve anything that goes public.
+If you need more, it can help draf the visual identity, prepare release and website workflows, draft package manager recipes, and draft announcements and pick the right channels and communities for feedback. When the project changes, it checks which materials need updating. It starts with a plan. You choose the steps, edit the drafts, and approve anything before it goes public.
 
 [![CI](https://github.com/ifthenelse/oss-showcase/actions/workflows/ci.yml/badge.svg)](https://github.com/ifthenelse/oss-showcase/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/ifthenelse/oss-showcase)](https://github.com/ifthenelse/oss-showcase/releases/latest)
@@ -18,7 +18,7 @@ If you need more, it can help with the visual identity, prepare release and webs
 
 ## When to use it
 
-Use it when someone can already run your code and you still need to explain what it does or how to try it. Use it again when a release changes the way people install or use the project and several materials need updating. If you only need a quick README draft, a single prompt may be enough.
+Use it when someone can already run your code and you still need to explain effectively what it does or how to try it. Use it again when a release changes the way people install or use the project and several materials need updating. If you only need a quick README draft, a single prompt may be enough.
 
 For example, if you've built a command line tool, start with one command and a sample of its output. The README can show how to run it, the demo can show what happens, and the project page can link people to those instructions.
 
@@ -72,7 +72,13 @@ On a tiny synthetic Python CLI, Codex CLI and Claude Code CLI propose a showcase
 
 ## Who does what
 
-Think of OSS Showcase as a small team you can ask for help. A developer advocate keeps the work focused on the people you want to reach. A technical writer helps make the README easy to follow, a developer educator turns a real example into a demo, and a release engineer prepares the publishing steps. If you ask for an announcement, the skill uses the approach that fits each channel.
+Think of OSS Showcase as a small team you can ask for help:
+- A developer advocate keeps the work focused on the people you want to reach.
+- A technical writer helps make the README easy to follow.
+- A developer educator turns a real example into a demo.
+- A release engineer prepares the publishing steps.
+
+If you ask for an announcement, the skill uses the approach that fits each channel.
 
 For example, say “Help me prepare the README and a demo for this repo. Start with the command people should try first.” The skill uses the same roles whether your assistant can delegate or works through the steps itself.
 

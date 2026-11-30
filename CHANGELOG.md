@@ -6,6 +6,7 @@
 - Compare expected outputs on refresh, check release and site history before dispatch, and brief specialist agents with only the context they need.
 - Explain launch feedback, refresh, and publication checks in the README, reference guides, and project site.
 - Keep maintainer names out of newly drafted README copy while preserving existing attribution.
+- Refresh the repository's preview copy and site title to reflect current launch and refresh features.
 
 ## 0.3.0 (2026-11-29)
 
