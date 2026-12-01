@@ -14,6 +14,14 @@ Include an Installation section in the README and public project site when peopl
 
 Use measured adoption to put the most used method first when available. Otherwise use the conventional order for that project and audience. For apps and CLIs, put verified package manager commands before standalone archives and source builds. For agent skills, start with the documented installer or CLI. Put fallback paths last. Draft recipes and proposed channels belong in the release plan until they are available and verified. Use the same coverage and ordering on both public surfaces. For projects with only a hosted entry point, document how to access it.
 
+### Build from source
+
+When the project supports building and installing the tool from a checkout, put **Build from source** last in the Installation section of both the README and public site. Use the build instructions, manifests, scripts, and CI for the selected release to confirm the supported platforms and find the required tools and libraries. List the prerequisites before the commands, including required versions and platform-specific dependencies. Use the project's terminology in the selected document language.
+
+Show the clone URL and release tag or ref, the directory to enter, any dependency setup, and the exact build commands. Explain where the build puts the tool and how to install or run it. Include a short check that exercises the built tool. If the project runs directly from its source files and has no supported build step, describe the checkout method as appropriate. For a generated preview, use reviewed README and site template overrides if the default templates cannot show the full command sequence under Installation.
+
+Follow the [installation checks](#verify-installation-for-publication) from a clean clone of the specified ref. Test the build as well as running the resulting tool on each platform you plan to advertise.
+
 ### Verify installation for publication
 
 Check each method in the Installation section against the exact release or ref the instructions describe. Reuse a previous passing result for the same version, install steps, artifact or channel, and advertised platform or architecture if those inputs still match. A check on the default branch, an older version, or a different environment does not cover a new release. Record the release, resolved artifact or commit, method, platform and architecture, commands, result, and evidence in the handoff or existing release record. Include a CI run link when available.
