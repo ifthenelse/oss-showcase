@@ -4,6 +4,7 @@
 
 - Document every supported installation method and platform in the README, project site, and previews. Apply the same installation review to target projects.
 - Verify each advertised installation method for the exact release and report confirmed failures through GitHub Issues.
+- Put verified source builds last in the README and site installation lists, with prerequisites, build steps, and a startup check.
 
 ## 0.4.0 (2026-11-29)
 
