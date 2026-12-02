@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0 (2026-12-02)
+
+- Guide release artifact detection, builds and smoke tests across supported targets, signing and channel approvals, and verified release publication.
+- Keep release downloads and installation instructions aligned across the README, project site, and release notes on every refresh.
+
 ## 0.4.1 (2026-11-30)
 
 - Document every supported installation method and platform in the README, project site, and previews. Apply the same installation review to target projects.
