@@ -12,7 +12,7 @@ Record the version and ref, detected artifact types, supported OS and architectu
 
 ## B. Signing and channels
 
-Ask the applicable questions in this order, one at a time. Wait for the maintainer's answer before asking the next.
+When planning new signing work, ask the applicable questions in this order, one at a time. Wait for the maintainer's answer before asking the next.
 
 1. Do you have an Apple Developer Program account for signing macOS, iOS, and iPadOS builds and notarizing direct macOS distribution?
 2. Do you have a Windows code-signing certificate or Azure Trusted Signing?
@@ -46,7 +46,7 @@ Update the GitHub Release notes, README, and GitHub Pages or the chosen public s
 
 1. Add **Requirements** covering software and hardware, including platform, architecture, minimum OS, dependencies, and resources where verified.
 2. In **Installation**, list the install commands for the live distribution channels before downloads and source builds. Run each command or reuse matching release and platform evidence. [Verify installation for publication](state.md#verify-installation-for-publication). Report failed or unverified entries in the handoff and keep them and non-live channels out of published instructions.
-3. Add a **Download the latest version** table with a `https://github.com/<owner>/<repo>/releases/latest/download/<asset>` link per verified OS and architecture, plus a link to Releases. Check that the stable URLs resolve to the intended current release. Report missing targets. State signing and notarization status per target, and any verified first-run warnings for unsigned downloads. Store-only channels use their verified store install routes.
+3. Add a **Download the latest version** table with a `https://github.com/<owner>/<repo>/releases/latest/download/<asset>` link per verified OS and architecture, plus a link to Releases. Check the tag-specific asset URL for the release under review and separately verify that each stable URL serves the intended current release. An asset can exist under the tag while its stable link is broken. Report missing targets. State signing and notarization status per target, and any verified first-run warnings for unsigned downloads. Store-only channels use their verified store install routes.
 4. Put **Build from source** last when supported. List prerequisites before the commands and include the clone and ref, build steps, output path, and startup check. [Build from source instructions](state.md#build-from-source)
 
 Check final HTTP 200 responses for all installation links. Compare downloads and install commands across the three surfaces. On every refresh, re-check even when the repository diff is empty. Stage fixes together in the same PR when authorized, including the release note draft so the corresponding GitHub note edit can be approved separately. Verify all published surfaces again after publication.
