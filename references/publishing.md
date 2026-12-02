@@ -31,7 +31,7 @@ Before publishing a README, project site, or release notes that advertise instal
 
 Before starting any release or site pipeline, read the release record, workflow runs, and deployment history for the exact repository, version or tag, and target. Match the commit or reviewed public manifest when the host provides it. For an unversioned site, use the approved source ref or public manifest to identify the delivery. Check each delivery independently. A published release does not confirm that the site was deployed.
 
-If the version has already been released or deployed to that destination successfully, record its URL and reuse it. Do not dispatch that pipeline again for the same version. If the earlier run is queued or running, wait for that run. If it failed or its result is uncertain, inspect the current release or live deployment before retrying. Report a version that already exists with different content as a mismatch. If the history cannot be verified, keep the dispatch pending and name the missing information.
+If the version has already been released or deployed to that destination successfully, record its URL and reuse it. Do not repeat a release dispatch for the same version or a site dispatch for the same reviewed revision or manifest. An approved documentation fix can deploy a new reviewed site revision for an already released version. If the earlier run is queued or running, wait for that run. If it failed or its result is uncertain, inspect the current release or live deployment before retrying. Report a version that already exists with different content as a mismatch. If the history cannot be verified, keep the dispatch pending and name the missing information.
 
 ## Draft deployment
 
