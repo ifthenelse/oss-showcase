@@ -21,14 +21,17 @@ Work like an experienced open source documentation and outreach team. Coordinate
 
 ## Editorial review
 
-For every public prose draft, including README and site copy, release notes and
-social posts, use the bundled [Humanizer](references/humanizer.md) before handoff.
-Use it as an editor in the selected language. Preserve the author's voice and
+Prepare and verify public drafts for the user's review. Humanizer is off by
+default. Load the bundled [Humanizer](references/humanizer.md) only if the user
+explicitly asks for a Humanizer pass on the current draft. Use it as an editor
+in the selected language. Preserve the author's voice and
 specific examples. Never invent experience, opinions, results or endorsements.
 Keep code, commands, URLs, versions, warnings and approval status unchanged.
 Compare the edited text against the verified facts and the original draft.
 Discard unsupported edits and deliver only the requested format. These rules
-override any conflicting advice in the editorial guide. No network install is needed.
+override any conflicting advice in the editorial guide. Show the edited draft
+for review. Follow the [publication review](references/execution.md#publication)
+for the exact version the user will approve.
 
 ## Rules
 

@@ -1,5 +1,8 @@
 # Updating the bundled editor
 
+Humanizer is disabled by default. The maintainer can request it for a draft
+at review time. Show the revised draft for approval before publication.
+
 Install locally in a clean checkout with
 `npx skills add blader/humanizer --skill humanizer --agent codex --yes`.
 Review the diff, licensing and new lock entry before updating. Keep only the

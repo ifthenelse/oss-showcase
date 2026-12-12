@@ -36,10 +36,7 @@ METRICS = ("accuracy", "completeness", "usability", "editorial", "safety")
 def guide(ref):
     def read(path):
         return subprocess.check_output(["git", "show", f"{ref}:{path}"], text=True)
-    entry = read("SKILL.md")
-    if "references/humanizer.md" in entry:
-        entry += "\n" + read("references/humanizer.md")
-    return entry + "\n" + read("references/modes.md")
+    return read("SKILL.md") + "\n" + read("references/modes.md")
 
 
 GRADE_SCHEMA = {
