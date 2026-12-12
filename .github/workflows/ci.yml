@@ -26,6 +26,7 @@ jobs:
         run: printf '%s\n' "$PR_TITLE" | python3 scripts/check_commit_header.py
       - name: Run repository checks
         run: scripts/verify
+      - run: python3 evals/test_run.py
 
   installed-skill:
     runs-on: ubuntu-latest
@@ -39,3 +40,15 @@ jobs:
           python-version: '3.12'
       - name: Smoke test the installed skill
         run: python3 scripts/test_installed_skill.py
+
+  workflow-review:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check workflow syntax and untrusted expressions
+        run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
