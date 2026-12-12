@@ -1,0 +1,37 @@
+name: Evaluate OSS Showcase
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 6 * * 1'
+permissions:
+  contents: read
+concurrency: showcase-evaluation
+jobs:
+  benchmark:
+    if: github.repository == 'ifthenelse/oss-showcase' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Evaluate synthetic tasks
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          EVAL_CENTS: ${{ vars.EVAL_CENTS }}
+        run: |
+          if [ -z "$OPENAI_API_KEY" ]; then
+            echo "Missing OPENAI_API_KEY. No scores recorded." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          python3 evals/run.py >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always() && hashFiles('evaluation.json') != ''
+        with:
+          name: evaluation
+          path: evaluation.json
+          retention-days: 90
