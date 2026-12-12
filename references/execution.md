@@ -49,6 +49,13 @@ When pausing, ending or transferring unfinished work, explicitly use `mattpocock
 
 Build and plain launch produce local artifacts. Audit is read-only. Require explicit authorization for commits, pushes, pull requests, submissions, deployments and external settings changes. For each external write, show the exact account, destination, final payload or artifact and settings that will change. Confirm the operation once all details are known. Ask for **Accept once** or **Cancel** after showing those details, using the native choice control where allowed. **Always accept** is limited to local steps. Use the host's required approval flow when applicable.
 
+Present the final draft or artifact, checks already run, known gaps, and
+intended destination as a review package. Mark the publication step pending.
+Wait for the user to confirm the exact material and action after review before
+starting publication. Approval to draft, review edits, or run local checks
+does not grant permission to publish. If the user requests revisions, show the
+updated material and wait for confirmation of that version.
+
 For eligible artifacts, use the [signing and channel approval steps](release-artifacts.md#b-signing-and-channels). Existing release and deployment workflow changes require explicit maintainer approval and a pull request.
 
 Before publishing a README, site, or release notes with installation instructions, apply the [release-specific installation checks](state.md#verify-installation-for-publication). Treat a GitHub issue for a confirmed failure as an external write. Reuse an existing matching issue, or open one when the user has authorized it under these publication rules. In audit mode, record the finding and prepare a draft.

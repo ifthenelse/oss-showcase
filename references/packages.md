@@ -1,6 +1,6 @@
 # Package distribution
 
-Run this stage in launch mode for applications and CLIs. In prepare-release mode validate release assets and prepare or refresh package definitions. In audit mode inspect and report only. Treat `launch --submit-packages <release> <channels>` as authorization to submit eligible requests or pull requests for the named release and channels. Example: `launch --submit-packages v1.2.0 homebrew,winget`. The plain `launch` mode prepares drafts. Never infer additional publishing permissions from the flag. Use the active client's approval flow when a tool requires one.
+Run this stage in launch mode for applications and CLIs. In prepare-release mode validate release assets and prepare or refresh package definitions. In audit mode inspect and report only. Treat `launch --submit-packages <release> <channels>` as a request to prepare eligible submissions or pull requests for review for the named release and channels. Example: `launch --submit-packages v1.2.0 homebrew,winget`. The plain `launch` mode prepares drafts. Show the exact submission and obtain confirmation before sending it. Use the active client's approval flow when a tool requires one.
 
 ## Select channels
 

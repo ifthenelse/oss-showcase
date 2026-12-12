@@ -1,6 +1,8 @@
 # Changelog
 
-## 0.5.0 (2026-12-02)
+## 0.5.0 (unreleased)
+
+- Require user review and confirmation of the final material and verification results before publishing, including package submissions.
 
 - Guide release artifact detection, builds and smoke tests across supported targets, signing and channel approvals, and verified release publication.
 - Keep release downloads and installation instructions aligned across the README, project site, and release notes on every refresh.

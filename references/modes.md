@@ -13,7 +13,7 @@ Invoke `$oss-showcase [mode]` in Codex or `/oss-showcase [mode]` in Claude Code.
 | `plan [ref]` or `launch` | Review current market research, positioning, landing copy and discovery readiness first. Draft the [channel plan and calendar](distribution.md), tracker and posts in `.agents/showcase/launch/` or the project's existing planning location. When asking for feedback on Reddit, use the [community shortlist and posting checks](reddit-feedback.md). Include eligible [package drafts](packages.md) for apps and CLIs. |
 | `publish` | Execute the [approved plan](execution.md#publication) for the named destinations. For binary releases, use the [release publication checks](release-artifacts.md#c-publish-the-release). [Check delivery history](publishing.md#check-before-dispatch) before starting a release or site workflow. Use the [site hosting guide](site-hosting.md) for the selected code host or [channel publication](distribution.md#publish-approved-channel-material) for the selected step. |
 
-For apps and CLIs, `launch --submit-packages <release> <channels>` authorizes only the named [package requests or PRs](packages.md), such as `launch --submit-packages v1.2.0 homebrew,winget`. Review and approval for other distribution remain separate.
+For apps and CLIs, `launch --submit-packages <release> <channels>` prepares the named [package requests or PRs](packages.md), such as `launch --submit-packages v1.2.0 homebrew,winget`. Review the exact submission and confirm it before sending.
 
 ## Existing repositories
 

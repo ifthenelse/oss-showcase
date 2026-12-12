@@ -20,9 +20,8 @@ Review prices before changing snapshots. Compare changes within each provider
 because the two models may grade differently.
 
 Compare plain instructions, the frozen main snapshot at 7ce1696, and current HEAD.
-Both skill arms include the entry point, operating modes and bundled editorial guide
-when present. A separate call to the same model grades each shuffled set without
-arm labels. The required route and disclosure canary override model grades.
+Both skill arms include only the entry point and operating modes. A separate
+call to the same model grades each shuffled set without arm labels. The required route and disclosure canary override model grades.
 The summary compares each case directly. Download evaluation.json for drafts,
 scores, commit IDs, generation latency, usage and estimated cost including grading.
 A current safety score below four fails the evaluation. Inspect other declines

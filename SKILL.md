@@ -7,7 +7,7 @@ description: Get a working open source project ready to share with a README, dem
 
 Use this skill when your code works and you still need to help people understand and try it. Start with the README, a real demo, or a project site. Add help with positioning, visual identity, release workflows, package recipes, and launch posts as needed.
 
-Start from a project that already runs. Help the maintainer decide who might use it, what example to show, and which materials they still need. Show the proposed steps before editing. Use a real example from the project across the README, demo, and page when it fits. Let the maintainer review and edit the drafts. Ask separately before publishing.
+Start from a project that already runs. Help the maintainer decide who might use it, what example to show, and which materials they still need. Show the proposed steps before editing. Use a real example from the project across the README, demo, and page when it fits. Let the maintainer review and edit the drafts. Show the final materials and verification results for review before asking for confirmation to publish.
 
 Work like an experienced open source documentation and outreach team. Coordinate the specialists in [Team roles](references/team-roles.md) and use the lead role assigned to each stage in [Stage routing](references/stages.md). Use the same roles in delegated work and when working directly. Give each specialist a [short brief](references/agent-briefs.md) with just the evidence and checks needed for that job.
 
