@@ -67,7 +67,7 @@ sh scripts/install.sh
 
 The installer copies the skill to `~/.agents/skills/oss-showcase/` and links it at `~/.claude/skills/oss-showcase/`. On Windows, run this inside WSL for agents running there. For native Windows or a custom agent folder, use the manual method below.
 
-### 3. Git checkout on macOS, Linux, and Windows
+### 4. Git checkout on macOS, Linux, and Windows
 
 Clone the repository:
 
@@ -77,7 +77,7 @@ git clone https://github.com/ifthenelse/oss-showcase.git
 
 On macOS, Linux, or WSL, enter the checkout and run `sh scripts/install.sh`. With Node.js and npm available, run `npx skills add "/path/to/oss-showcase" --skill oss-showcase` from the project you want to showcase, replacing the example path with the absolute path to the checkout or an extracted release. Check out a release tag before installing if you need a specific version.
 
-### 4. Manual copy on macOS, Linux, and Windows
+### 5. Manual copy on macOS, Linux, and Windows
 
 Extract the [release archive](https://github.com/ifthenelse/oss-showcase/releases/latest) or use a Git checkout. In the project where you want to use the skill, create one of these directories and copy `SKILL.md` and `LICENSE` together with `agents/`, `references/`, `scripts/`, `templates/`, and `docs/assets/` into it, keeping the same directory structure.
 
