@@ -20,3 +20,9 @@ This measures writing and instruction following, not tool execution, installer
 success or user preference. Review the drafts blind with a human before adopting
 an editorial change. Only synthetic tests run on PRs. Run python3 evals/test_run.py
 locally without credentials. Never commit generated reports.
+
+For a premerge comparison, dispatch **from main** and enter the reviewed
+branch's full 40 character commit SHA in the optional candidate field.
+Only public Markdown is read via git show. Candidate code never runs.
+Use a commit reachable from a branch in this repository. Leave the field
+empty to evaluate main. Never send private or unreviewed content.

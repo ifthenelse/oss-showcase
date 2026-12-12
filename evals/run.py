@@ -3,6 +3,7 @@ import json
 import os
 from pathlib import Path
 import random
+import re
 import subprocess
 import time
 import urllib.request
@@ -75,13 +76,22 @@ def score(draft, required, ratings):
     return ratings
 
 
+def candidate():
+    sha = os.getenv("EVAL_SHA") or "HEAD"
+    if sha != "HEAD" and not re.fullmatch("[a-f0-9]{40}", sha):
+        raise ValueError("Expected a full commit SHA")
+    return subprocess.check_output(["git", "rev-parse", "--verify", sha + "^{commit}"],
+                                   text=True).strip()
+
+
 def run(request=call):
     budget = int(os.getenv("EVAL_CENTS") or "50")
     if not 1 <= budget <= 500:
         raise ValueError("EVAL_CENTS must be 1..500")
     remaining = budget * 10000
+    ref = candidate()
     arms = {"plain": "You write open source documentation.", "baseline": guide(BASE),
-            "current": guide("HEAD")}
+            "current": guide(ref)}
     rows = []
     for case, (facts, required) in CASES.items():
         labels = list(arms)
@@ -104,14 +114,14 @@ def run(request=call):
             draft, usage = drafts[label]
             rows.append(dict(case=case, arm=label, draft=draft, **usage,
                              scores=score(draft, required, grade)))
-    return dict(model=MODEL, baseline=BASE, current=subprocess.check_output(
-        ["git", "rev-parse", "HEAD"], text=True).strip(), rows=rows,
+    return dict(model=MODEL, baseline=BASE, current=ref, rows=rows,
         estimated_usd=round((budget * 10000 - remaining)/1e6, 6))
 
 
 if __name__ == "__main__":
     report = run()
     Path("evaluation.json").write_text(json.dumps(report, indent=2))
+    print("Candidate:", report["current"])
     print("Estimated USD including grading:", report["estimated_usd"])
     print("\nCase | Arm |", " | ".join(METRICS), "| Seconds | Tokens | USD")
     print("|".join(["---"] * 10))

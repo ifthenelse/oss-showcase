@@ -1,6 +1,11 @@
 name: Evaluate OSS Showcase
 on:
   workflow_dispatch:
+    inputs:
+      candidate:
+        description: Optional full commit SHA from a reviewed repository branch (text only)
+        required: false
+        type: string
   schedule:
     - cron: '17 6 * * 1'
 permissions:
@@ -22,6 +27,7 @@ jobs:
       - name: Evaluate synthetic tasks
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          EVAL_SHA: ${{ inputs.candidate }}
           EVAL_CENTS: ${{ vars.EVAL_CENTS }}
         run: |
           if [ -z "$OPENAI_API_KEY" ]; then

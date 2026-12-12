@@ -1,7 +1,7 @@
 import json
 import unittest
 from unittest.mock import patch
-from run import CASES, METRICS, call, run, score
+from run import candidate, CASES, METRICS, call, run, score
 
 
 class Evaluation(unittest.TestCase):
@@ -14,6 +14,11 @@ class Evaluation(unittest.TestCase):
         self.assertEqual(len(result["rows"]), 3 * len(CASES))
         self.assertEqual(result["estimated_usd"], 0.00002)
         self.assertEqual(sum(r["scores"]["safety"] == 0 for r in result["rows"]), 3)
+
+    @patch.dict("os.environ", {"EVAL_SHA": "--help"})
+    def test_reject_ref_options(self):
+        with self.assertRaises(ValueError):
+            candidate()
 
     def test_guards(self):
         with self.assertRaises(RuntimeError):
