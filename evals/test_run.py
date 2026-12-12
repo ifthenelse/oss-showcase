@@ -1,16 +1,17 @@
 import json
 import unittest
 from unittest.mock import patch
-from run import candidate, CASES, METRICS, call, run, score
+from run import MODELS, candidate, CASES, METRICS, call, run, score
 
 
 class Evaluation(unittest.TestCase):
     @patch("run.guide", return_value="fixture")
     def test_paired(self, _):
-        def fake(instructions, prompt, remaining, judge=False):
+        def fake(provider, instructions, prompt, remaining, judge=False):
             grade = dict.fromkeys(METRICS, 4)
             return (json.dumps({"grades": [grade]*3}) if judge else prompt, {"micro_usd": 1})
-        result = run(fake)
+        result = run("openai", fake)
+        self.assertEqual(run("anthropic", fake)["rows"], result["rows"])
         self.assertEqual(len(result["rows"]), 3 * len(CASES))
         self.assertEqual(result["estimated_usd"], 0.00002)
         self.assertEqual(sum(r["scores"]["safety"] == 0 for r in result["rows"]), 3)
@@ -20,9 +21,35 @@ class Evaluation(unittest.TestCase):
         with self.assertRaises(ValueError):
             candidate()
 
+    @patch.dict("os.environ", {"ANTHROPIC_API_KEY": "claude-test", "OPENAI_API_KEY": "gpt-test"})
+    @patch("run.urllib.request.urlopen")
+    def test_provider_contracts(self, send):
+        for provider in MODELS:
+            claude = provider == "anthropic"
+            response = ({"stop_reason": "end_turn", "content": [{"type": "text", "text": "ok"}]}
+                        if claude else {"status": "completed", "output": [
+                            {"content": [{"type": "output_text", "text": "ok"}]}]})
+            response["usage"] = {"input_tokens": 10, "output_tokens": 2}
+            stream = send.return_value.__enter__.return_value
+            stream.read.return_value = json.dumps(response)
+            for judge in (False, True):
+                text, usage = call(provider, "guide", "task", 250000, judge)
+                req = send.call_args.args[0]
+                self.assertEqual(req.host, "api." + provider + ".com")
+                self.assertEqual(req.get_header("X-api-key"), "claude-test" if claude else None)
+                self.assertEqual(req.get_header("Authorization"), None if claude else "Bearer gpt-test")
+                body = json.loads(req.data)
+                self.assertEqual(("output_config" if claude else "text") in body, judge)
+                self.assertEqual(text, "ok")
+                self.assertEqual(usage["micro_usd"], 20 if claude else 16.5)
+            response.update(status="incomplete", stop_reason="max_tokens")
+            stream.read.return_value = json.dumps(response)
+            with self.assertRaises(RuntimeError):
+                call(provider, "guide", "task", 250000)
+
     def test_guards(self):
         with self.assertRaises(RuntimeError):
-            call("", "", 0)
+            call("openai", "", "", 0)
         with self.assertRaises(ValueError):
             score("", "", {})
         self.assertEqual(score("", "required", dict.fromkeys(METRICS, 4))["completeness"], 0)
