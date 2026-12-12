@@ -2,7 +2,7 @@
 
 ## 0.5.0 (unreleased)
 
-- Offer the bundled MIT-licensed Humanizer on request. Show final drafts and their verification results for user confirmation before starting publication.
+- Require user review and confirmation of the final material and verification results before publishing, including package submissions.
 
 - Guide release artifact detection, builds and smoke tests across supported targets, signing and channel approvals, and verified release publication.
 - Keep release downloads and installation instructions aligned across the README, project site, and release notes on every refresh.
