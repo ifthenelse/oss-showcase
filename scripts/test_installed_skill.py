@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check the packaged skill and run its offline showcase walkthrough."""
 
+import json
 import os
 from pathlib import Path
 import re
@@ -12,6 +13,14 @@ PACKAGE = Path(__file__).resolve().parent.parent
 
 
 def main():
+    manifest = json.loads((PACKAGE / ".claude-plugin/marketplace.json").read_text())
+    plugin, = manifest["plugins"]
+    assert manifest["name"] == plugin["name"] == "oss-showcase"
+    assert plugin["strict"] is False and plugin["source"] == "./" and plugin["skills"] == ["./"]
+    root = PACKAGE / plugin["source"] / plugin["skills"][0]
+    assert "name: oss-showcase" in (root / "SKILL.md").read_text()
+    subprocess.run(["sh", str(PACKAGE / ".agents/showcase/demo/run.sh")],
+                   env={**os.environ, "SHOWCASE_SOURCE": str(root)}, check=True)
     with tempfile.TemporaryDirectory() as temporary:
         home = Path(temporary).resolve()
         env = {**os.environ, "HOME": str(home), "PYTHONDONTWRITEBYTECODE": "1"}

@@ -1,0 +1,20 @@
+{
+  "name": "oss-showcase",
+  "owner": {
+    "name": "Ackolla"
+  },
+  "metadata": {
+    "description": "OSS Showcase for Claude Code"
+  },
+  "plugins": [
+    {
+      "name": "oss-showcase",
+      "source": "./",
+      "description": "Prepare an open source project for launch.",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    }
+  ]
+}
