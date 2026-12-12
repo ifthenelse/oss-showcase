@@ -7,3 +7,9 @@
 /templates/pages.yml @ifthenelse
 /version.txt @ifthenelse
 /CHANGELOG.md @ifthenelse
+/.claude-plugin/ @ifthenelse
+/.agents/skills/ @ifthenelse
+/skills-lock.json @ifthenelse
+/SKILL.md @ifthenelse
+/references/ @ifthenelse
+/evals/ @ifthenelse
