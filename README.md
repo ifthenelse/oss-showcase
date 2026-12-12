@@ -43,7 +43,21 @@ Install Node.js and npm, then run this from the project you want to showcase. Ch
 npx skills add ifthenelse/oss-showcase --skill oss-showcase
 ```
 
-### 2. Release archive on macOS, Linux, and Windows with WSL
+### 2. Claude Desktop and Claude Code
+
+In the Claude plugin manager, add `ifthenelse/oss-showcase` as a marketplace.
+Select **oss-showcase**, install it and open a project with Python available.
+In Claude Code you can also run:
+
+```text
+/plugin marketplace add ifthenelse/oss-showcase
+/plugin install oss-showcase@oss-showcase
+```
+
+Open a new session and ask for a showcase plan without editing files.
+Use one installation method per environment to avoid duplicate entries.
+
+### 3. Release archive on macOS, Linux, and Windows with WSL
 
 Download and extract the source archive from the [latest GitHub release](https://github.com/ifthenelse/oss-showcase/releases/latest). From the extracted directory, run:
 
