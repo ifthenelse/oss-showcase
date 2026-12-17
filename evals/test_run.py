@@ -1,4 +1,6 @@
+import io
 import json
+from urllib.error import HTTPError
 import unittest
 from unittest.mock import patch
 from run import MODELS, candidate, CASES, METRICS, call, run, score
@@ -71,6 +73,13 @@ class Evaluation(unittest.TestCase):
             stream.read.return_value = json.dumps(response)
             with self.assertRaises(RuntimeError):
                 call(provider, "guide", "task", 250000)
+
+    @patch.dict("os.environ", {"ANTHROPIC_API_KEY": "claude-test"})
+    @patch("run.urllib.request.urlopen")
+    def test_http_error_body_is_reported(self, send):
+        send.side_effect = HTTPError("u", 400, "Bad Request", {}, io.BytesIO(b'{"error":"credit"}'))
+        with self.assertRaisesRegex(RuntimeError, "anthropic HTTP 400.*credit"):
+            call("anthropic", "guide", "task", 250000)
 
     def test_guards(self):
         with self.assertRaises(RuntimeError):

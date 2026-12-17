@@ -3,6 +3,7 @@
 ## 0.5.0 (unreleased)
 
 - Require user review and confirmation of the final material and verification results before publishing, including package submissions.
+- Show the provider's error message when an evaluation request fails.
 
 - Guide release artifact detection, builds and smoke tests across supported targets, signing and channel approvals, and verified release publication.
 - Keep release downloads and installation instructions aligned across the README, project site, and release notes on every refresh.

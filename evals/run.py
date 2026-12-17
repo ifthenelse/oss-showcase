@@ -6,6 +6,7 @@ import random
 import re
 import subprocess
 import time
+import urllib.error
 import urllib.request
 
 BASE = "7ce1696d78b258e0c03a7540c3887f96cefb4d71"
@@ -77,8 +78,12 @@ def call(provider, instructions, prompt, remaining, judge=False):
         headers.update({"x-api-key": key, "anthropic-version": "2023-06-01"})
     request = urllib.request.Request(url, data=payload, headers=headers)
     start = time.monotonic()
-    with urllib.request.urlopen(request, timeout=90) as response:
-        result = json.load(response)
+    try:
+        with urllib.request.urlopen(request, timeout=90) as response:
+            result = json.load(response)
+    except urllib.error.HTTPError as error:
+        # Provider errors carry the reason (billing, schema, model); the key is never in the body.
+        raise RuntimeError(f"{provider} HTTP {error.code}: {error.read(500).decode(errors='replace')}") from None
     if provider == "openai":
         if result["status"] != "completed":
             raise RuntimeError("Incomplete OpenAI response")
