@@ -16,7 +16,7 @@ Run `scripts/verify` before opening a PR. The commit-message hook checks the hea
 
 ## Repository governance
 
-The Protect main ruleset requires an up-to-date branch, resolved conversations,
+The `main protection` ruleset requires resolved conversations
 and both GitHub Actions checks (`verify` and `installed-skill`). Squash through
 a PR, including for maintainer changes. A second account is not required.
 GitHub removes merged head branches. Dependabot checks Actions weekly.
