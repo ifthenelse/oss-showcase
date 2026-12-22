@@ -3,10 +3,7 @@
 $logo
 $summary
 
-[Project website]($canonical)
-
-$demo
-${package_installs}## $quickstart
+${service}${version}${package_installs}## $quickstart
 
 $setup
 
@@ -14,5 +11,4 @@ $fence$code_language
 $example
 $fence
 
-$result
-$sections
+[Project website]($canonical)

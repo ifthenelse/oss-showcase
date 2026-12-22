@@ -159,11 +159,11 @@ class ShowcaseTest(unittest.TestCase):
         self.store_facts()
         self.command("apply")
         page = (self.root / "docs/index.html").read_text()
-        self.assertIn('href="assets/demo.gif"', page)
+        self.assertNotIn('assets/demo.gif', page)
         self.assertIn('<img class="logo" src="assets/logo.svg" alt="">', page)
         self.assertIn('<link rel="icon" href="assets/favicon.svg">', page)
         self.assertIn('https://sample.github.io/tool/assets/social.png', page)
-        self.assertIn('docs/assets/demo.gif', (self.root / "README.md").read_text())
+        self.assertNotIn('demo.gif', (self.root / "README.md").read_text())
         self.assertFalse((self.root / "docs/robots.txt").exists())
         self.validate("--stage", "preview")
         self.assertFalse((self.root / "preview/internal-notes.txt").exists())
@@ -430,6 +430,24 @@ class ShowcaseTest(unittest.TestCase):
         self.store_facts()
         self.assertIn("conflict docs/index.html", self.command("apply", "--keep-readme", ok=False))
         self.assertEqual((self.root / "docs/index.html").read_bytes(), page)
+
+    def test_version_service_and_installation_on_both_surfaces(self):
+        self.facts.update(
+            version="1.2.3",
+            service={"name": "Example Cloud", "url": "https://cloud.example.com/"},
+            package_installs=[{"label": "Claude Code", "command": "npx skills add sample/tool -a claude-code"}],
+            install_guide="https://github.com/sample/tool/blob/main/docs/install.md",
+        )
+        self.store_facts()
+        self.assertIn("evidence", self.command("apply", ok=False))
+        for key in ("version", "service", "package_installs"):
+            self.facts["evidence"][key] = ["example.txt"]
+        self.store_facts()
+        self.command("apply")
+        for name in ("README.md", "docs/index.html"):
+            text = (self.root / name).read_text()
+            for expected in ("1.2.3", "https://cloud.example.com/", "-a claude-code", "docs/install.md"):
+                self.assertIn(expected, text, name)
 
     def test_stage_fingerprints(self):
         self.write("docs/assets/demo.gif", "first recording")

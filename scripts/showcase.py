@@ -12,7 +12,7 @@ import sys
 import tempfile
 
 from distribution import (
-    RELEASE_MARKERS, RELEASE_WORKFLOW, install_markdown, package_drafts,
+    RELEASE_MARKERS, RELEASE_WORKFLOW, install_html, install_markdown, package_drafts,
     release_template, workflow_exists,
 )
 from site_deployment import WORKFLOW_PATHS, keep_site_workflow, site_workflow
@@ -136,6 +136,22 @@ def render(root, *, include_site_workflow=True):
             raise ValueError("Each public section needs source evidence keyed by its title.")
     if result and not facts["evidence"].get("result"):
         raise ValueError("The example result needs evidence.")
+    version = facts.get("version", "")
+    version_md = version_html = ""
+    if version:
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9.+_-]*", version) or not facts["evidence"].get("version"):
+            raise ValueError("The version needs a release number and evidence.")
+        label = labels.get("version", "Latest version")
+        version_md = f"{plain_md(label)}: {plain_md(version)}\n\n"
+        version_html = f'<p class="version">{escape(label)}: {escape(version)}</p>'
+    service_md = service_html = ""
+    if service := facts.get("service"):
+        if not facts["evidence"].get("service") or not service["name"].strip():
+            raise ValueError("The third-party service needs a name and evidence.")
+        https_url(service["url"])
+        label = labels.get("service", "Works with")
+        service_md = f'{plain_md(label)} [{plain_md(service["name"])}]({service["url"]}).\n\n'
+        service_html = f'<p>{escape(label)} <a href="{escape(service["url"])}">{escape(service["name"])}</a>.</p>'
     schema_type = facts.get("schema_type", "")
     if schema_type not in {"", "SoftwareApplication", "WebApplication", "SoftwareSourceCode"}:
         raise ValueError("Choose an applicable factual schema type or leave it blank.")
@@ -181,6 +197,7 @@ def render(root, *, include_site_workflow=True):
         lang=escape(lang), card="summary_large_image" if social else "summary", social=social,
         favicon=favicon, schema=schema, demo=demo_html, logo=logo_html,
         quickstart=escape(quickstart), repository=escape(labels.get("repository", "Repository")),
+        version=version_html, service=service_html, installation=install_html(facts),
         setup=escape(facts["setup"]), example=escape(facts["example"]),
         result=f"<p>{escape(result)}</p>" if result else "",
         sections="\n    ".join(
@@ -190,12 +207,14 @@ def render(root, *, include_site_workflow=True):
     runs = re.findall(r"`+", facts["example"])
     fence = "`" * max(3, max(map(len, runs), default=0) + 1)
     readme_template = template("README.md.in", root)
+    if guide := facts.get("install_guide"):
+        https_url(guide)
     package_installs = install_markdown(facts, plain_md)
     readme = Template(readme_template).substitute(
         title=plain_md(title), summary=plain_md(summary), canonical=canonical, logo=logo_md, demo=demo_md,
         quickstart=plain_md(quickstart), setup=plain_md(facts["setup"]), example=facts["example"],
         fence=fence, code_language=code_language, result=plain_md(result),
-        package_installs=package_installs,
+        package_installs=package_installs, version=version_md, service=service_md,
         sections="".join(f"\n## {plain_md(s['title'])}\n\n{plain_md(s['body'])}\n" for s in sections),
     )
     if not re.search(r"\$(?:package_installs|\{package_installs\})", readme_template) and package_installs:

@@ -1,88 +1,33 @@
 {
   "profile": "skill",
   "name": "OSS Showcase",
-  "summary": "Your code works and you still need to show people what it does. OSS Showcase helps you turn a real example into an editable README, demo, project site, and launch plan.",
+  "summary": "An agent skill that prepares a README, demo, project site, release workflows and launch drafts for a working open source project.",
   "social_tagline": "Your code runs. Show people how.",
   "repo_url": "https://github.com/ifthenelse/oss-showcase",
   "site_url": "https://ifthenelse.github.io/oss-showcase/",
   "lang": "en",
   "labels": {
-    "quickstart": "Quickstart",
-    "demo": "Watch the guided walkthrough"
+    "quickstart": "Usage"
   },
-  "setup": "From your project folder, run this command with Node.js and npm installed. Choose your agent when prompted. The bundled generator and site validator require Python 3.10 or later.",
-  "example": "npx skills add ifthenelse/oss-showcase --skill oss-showcase",
-  "result": "Run $oss-showcase in Codex or /oss-showcase in Claude Code. In GitHub Copilot, ask it to use OSS Showcase in the current project. It starts with an ordered plan.",
-  "sections": [
-    {
-      "title": "What is OSS Showcase?",
-      "body": "Use OSS Showcase when your open source project already runs and you need to help someone try it. It can prepare a README, demo, and documentation site from one verified example. It can also draft release and site workflows, package recipes, and posts for feedback."
-    },
-    {
-      "title": "What happens before the first edit?",
-      "body": "OSS Showcase proposes an ordered plan and asks how you want to proceed. Approve one step, approve the remaining eligible local steps, or skip the current step. The handoff records unfinished work. Public publishing requires a separate confirmation."
-    },
-    {
-      "title": "What does the Task Counter demo show?",
-      "body": "A small Python CLI counts task names. The recording shows Codex CLI and Claude Code CLI proposing a plan and waiting for a decision. The Claude desktop clip reviews the plan and approval screen."
-    },
-    {
-      "title": "What happens when the project changes?",
-      "body": "Refresh compares the current project with the README, demo, site, and launch drafts you still need. It flags missing or outdated materials and keeps current examples in use."
-    },
-    {
-      "title": "How does it help me ask for feedback?",
-      "body": "It can draft a post about why you built the project and what you want readers to try. For Reddit, it checks community rules and confirms membership before an approved post."
-    },
-    {
-      "title": "Which files reach GitHub Pages?",
-      "body": "A Python generator builds static HTML, CSS, and a sitemap. The validator stages the files listed in the public manifest and rejects content that differs from the reviewed hashes. The handoff and private notes stay outside the Pages artifact."
-    }
-  ],
+  "setup": "Open your project in the agent and run this command. In Codex, type $oss-showcase instead.",
+  "example": "/oss-showcase",
   "evidence": {
     "summary": [
-      "README.md",
-      "SKILL.md",
-      "scripts/showcase.py"
+      "SKILL.md"
     ],
     "setup": [
-      "README.md"
+      "SKILL.md",
+      "docs/install.md"
     ],
     "example": [
-      "README.md"
+      "SKILL.md"
     ],
-    "result": [
-      "README.md",
-      "references/execution.md"
+    "version": [
+      "CHANGELOG.md"
     ],
-    "What is OSS Showcase?": [
-      "SKILL.md",
-      "references/state.md",
-      "references/distribution.md",
-      "references/site-hosting.md",
-      "references/packages.md"
-    ],
-    "What happens before the first edit?": [
-      "references/execution.md"
-    ],
-    "What does the Task Counter demo show?": [
-      ".agents/showcase/demo/README.md",
-      ".agents/showcase/demo/task_counter.py",
-      "docs/assets/showcase-demo.mp4"
-    ],
-    "Which files reach GitHub Pages?": [
-      "references/state.md",
-      "scripts/showcase.py",
-      "scripts/validate.py",
-      ".agents/showcase/public.json"
-    ],
-    "What happens when the project changes?": [
-      "references/state.md",
-      "references/modes.md"
-    ],
-    "How does it help me ask for feedback?": [
-      "references/distribution.md",
-      "references/reddit-feedback.md"
+    "package_installs": [
+      "docs/install.md",
+      "SKILL.md"
     ]
   },
   "assets": {
@@ -92,19 +37,35 @@
     "favicon": {
       "path": "assets/otto-s-favicon.svg"
     },
-    "demo": {
-      "path": "assets/showcase-demo.mp4",
-      "alt": "OSS Showcase guided plan and first approval in Codex CLI, Claude Code CLI, and Claude Desktop",
-      "caption": "Codex CLI and Claude Code CLI plan a showcase for Task Counter. The Claude desktop clip shows the plan and approval screen."
-    },
-    "poster": {
-      "path": "assets/showcase-demo-poster.png"
-    },
     "social": {
       "path": "assets/social.png",
       "alt": "OSS Showcase and the Claude Desktop approval screen. Your code runs. Show people how."
     }
   },
-  "code_language": "sh",
-  "schema_type": "SoftwareSourceCode"
+  "code_language": "text",
+  "schema_type": "SoftwareSourceCode",
+  "version": "0.4.1",
+  "package_installs": [
+    {
+      "label": "Claude Code",
+      "command": "npx skills add ifthenelse/oss-showcase --skill oss-showcase -a claude-code"
+    },
+    {
+      "label": "GitHub Copilot",
+      "command": "npx skills add ifthenelse/oss-showcase --skill oss-showcase -a github-copilot"
+    },
+    {
+      "label": "Codex",
+      "command": "npx skills add ifthenelse/oss-showcase --skill oss-showcase -a codex"
+    },
+    {
+      "label": "Cursor",
+      "command": "npx skills add ifthenelse/oss-showcase --skill oss-showcase -a cursor"
+    },
+    {
+      "label": "Antigravity",
+      "command": "npx skills add ifthenelse/oss-showcase --skill oss-showcase -a antigravity"
+    }
+  ],
+  "install_guide": "https://github.com/ifthenelse/oss-showcase/blob/main/docs/install.md"
 }

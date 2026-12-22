@@ -4,23 +4,44 @@ Run commands from the repository root. Set `showcase_skill` to the resolved skil
 
 ## Facts and evidence
 
-Use `.agents/product-facts.json` for evidence, `.agents/product-marketing.md` for positioning and `.agents/brand-guidelines.md` for visual and voice decisions. Initialize missing files from the corresponding templates and reuse approved assets under `docs/assets/`. Use the profile matching the project's primary user entry point. Populate the facts JSON with a verified summary, setup, example and optional observed result. Start the summary with the situation or problem that made the tool necessary and explain how it helps. Use evidence or the maintainer's own account for the need. Keep maintainer names out of generated README copy. Preserve existing credits and attribution in files the project already maintains. Keep general positioning and wording decisions in the two Markdown context files. Use `sections` objects with `title` and `body`, adapted from the profile. Map keys `summary`, `setup`, `example`, `result` (if present), and each section title to arrays of existing repository-relative evidence paths. Inspect the actual content and record exact line, test, commit or output provenance in the context files where helpful. The script checks that listed files exist. It cannot assess truth.
+Use `.agents/product-facts.json` for evidence, `.agents/product-marketing.md` for positioning and `.agents/brand-guidelines.md` for visual and voice decisions. Initialize missing files from the corresponding templates and reuse approved assets under `docs/assets/`. Use the profile matching the project's primary user entry point. Populate the facts JSON with a verified summary, setup, example and optional observed result. Write the summary as one or two plain sentences that say what the software does. Use evidence or the maintainer's own account for the need. Keep maintainer names out of generated README copy. Preserve existing credits and attribution in files the project already maintains. Keep general positioning and wording decisions in the two Markdown context files. Use `sections` objects with `title` and `body`, only for a template override that renders them. Map keys `summary`, `setup`, `example`, `result` (if present), and each section title to arrays of existing repository-relative evidence paths. Inspect the actual content and record exact line, test, commit or output provenance in the context files where helpful. The script checks that listed files exist. It cannot assess truth.
 
-Use `assets` entries like `"social": {"path": "assets/social.png", "alt": "Project name and tagline"}`. Roles are `logo`, `favicon`, `social`, `demo` and `poster`. For a demo also include a `caption` that describes the action and result. Files belong under `docs/assets/`. Record `release` for a showcase tied to a specific release. Use GitHub's `/releases/latest` link for evergreen installation guidance. Use the selected language for README and site copy, captions, metadata, release and launch drafts, and handoffs. Set the facts `lang` and localize the `quickstart`, `repository`, and `demo` labels. Localize fixed visible and accessible template text using new overrides or a separate preview. Preserve commands and code examples. For a package command that is publicly available and verified, add `package_installs` entries with a translated `label` and an exact `command`, and set `evidence.package_installs` to repository evidence paths. Render these under the localized `installation` label before download and source instructions. Keep the existing `setup` and `example` for fallbacks and usage. Put `${package_installs}` before the quickstart in a README template override.
+Set `version` to the latest published release and `evidence.version` to the file that records it. Leave both out when nothing is released. When the software is a client for a third-party hosted service, set `service` to `{"name": "…", "url": "https://…"}` with `evidence.service`, so the description links to it. Use `assets` entries like `"social": {"path": "assets/social.png", "alt": "Project name and tagline"}`. Roles are `logo`, `favicon`, `social`, `demo` and `poster`. For a demo also include a `caption` that describes the action and result. Files belong under `docs/assets/`. Record `release` for a showcase tied to a specific release. Use GitHub's `/releases/latest` link for evergreen installation guidance. Use the selected language for README and site copy, captions, metadata, release and launch drafts, and handoffs. Set the facts `lang` and localize the `quickstart`, `repository`, and `demo` labels. Localize fixed visible and accessible template text using new overrides or a separate preview. Preserve commands and code examples. For a package command that is publicly available and verified, add `package_installs` entries with a translated `label` and an exact `command`, and set `evidence.package_installs` to repository evidence paths. Both surfaces render these under the localized `installation` label. Keep `setup` and `example` for first use. Put `${package_installs}` before the quickstart in a README template override.
+
+## Page format
+
+The README and project site are reference pages for readers who already know what the software, and any service it uses, does. Keep them to:
+
+1. Project name.
+2. Latest released version.
+3. A short description, with a link to the third-party service when there is one.
+4. Installation commands.
+5. The first command to run, and a link to the other page.
+
+Leave out hero taglines, origin stories, badge rows, section menus, feature lists, FAQs, role descriptions, embedded demos and launch copy. Put longer material in the project's own documentation and link to it when a reader needs it. A maintainer who asks for more can override the templates. `sections`, `result` and the `demo` asset render only through such an override, as `$sections`, `$result` and `$demo`.
+
+### Audience
+
+Take the audience from the session or the project (`.agents/product-marketing.md`, the README, docs). If neither says, ask the maintainer and offer two profiles:
+
+- **Beginners:** new to this kind of tool. State prerequisites in `setup` and explain the first command in one sentence.
+- **Power users:** know the tooling. Give commands only.
+
+Record the answer under Audience in `.agents/product-marketing.md`.
 
 ## Installation
 
-Include an Installation section in the README and public project site when people need to install the current release. Inventory every verified method across supported operating systems and note architectures, environments, or runtimes where they affect the instructions. Use release assets, published packages, installers, app listings, and working commands as evidence. For each method, give the supported platforms, prerequisites, and a command or authoritative link. Preserve working paths when refreshing and remove obsolete ones.
+For an agent skill, add one `package_installs` entry for each of the five most used coding agents. The list below follows usage in the [2026 Stack Overflow Developer Survey](https://survey.stackoverflow.co/2026/ai/data/ai-code-agent). Check a newer source when one exists.
 
-Use measured adoption to put the most used method first when available. Otherwise use the conventional order for that project and audience. For apps and CLIs, put verified package manager commands before standalone archives and source builds. For agent skills, start with the documented installer or CLI. Put fallback paths last. Draft recipes and proposed channels belong in the release plan until they are available and verified. Use the same coverage and ordering on both public surfaces. For projects with only a hosted entry point, document how to access it.
+| Label | Command |
+| --- | --- |
+| Claude Code | `npx skills add OWNER/REPO --skill NAME -a claude-code` |
+| GitHub Copilot | `npx skills add OWNER/REPO --skill NAME -a github-copilot` |
+| Codex | `npx skills add OWNER/REPO --skill NAME -a codex` |
+| Cursor | `npx skills add OWNER/REPO --skill NAME -a cursor` |
+| Antigravity | `npx skills add OWNER/REPO --skill NAME -a antigravity` |
 
-### Build from source
-
-When the project supports building and installing the tool from a checkout, put **Build from source** last in the Installation section of both the README and public site. Use the build instructions, manifests, scripts, and CI for the selected release to confirm the supported platforms and find the required tools and libraries. List the prerequisites before the commands, including required versions and platform-specific dependencies. Use the project's terminology in the selected document language.
-
-Show the clone URL and release tag or ref, the directory to enter, any dependency setup, and the exact build commands. Explain where the build puts the tool and how to install or run it. Include a short check that exercises the built tool. If the project runs directly from its source files and has no supported build step, describe the checkout method as appropriate. For a generated preview, use reviewed README and site template overrides if the default templates cannot show the full command sequence under Installation.
-
-Follow the [installation checks](#verify-installation-for-publication) from a clean clone of the specified ref. Test the build as well as running the resulting tool on each platform you plan to advertise.
+For apps and CLIs, list the verified package manager commands, then the download. Draft recipes and proposed channels belong in the release plan until they are available and verified. Put every other verified method, including release archives, manual copies and building from source, in an installation document and set `install_guide` to its public HTTPS URL, so both surfaces link to it. For builds from source, give the ref, the prerequisites with required versions, the exact commands, the output location and a short startup check. Use the same commands and order on the README and the site. For projects with only a hosted entry point, link to it.
 
 ### Verify installation for publication
 
