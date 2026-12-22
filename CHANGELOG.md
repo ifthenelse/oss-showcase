@@ -9,6 +9,7 @@
 
 - Require user review and confirmation of the final material and verification results before publishing, including package submissions.
 - Remove the maintainer benchmark that called the paid OpenAI and Anthropic APIs, along with its weekly workflow.
+- Add maintainer KPI evals that run on a local open model and score drafts with deterministic checks.
 
 - Guide release artifact detection, builds and smoke tests across supported targets, signing and channel approvals, and verified release publication.
 - Keep release downloads and installation instructions aligned across the README, project site, and release notes on every refresh.
