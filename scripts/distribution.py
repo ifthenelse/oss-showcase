@@ -1,6 +1,7 @@
 """Render packaging drafts from verified GitHub release metadata."""
 
 import json
+from html import escape
 import re
 from xml.sax.saxutils import escape as xml_escape
 
@@ -55,21 +56,42 @@ def release_template(facts, root, contents, safe_path):
     return contents.replace("$build_script", json.dumps(script)).encode()
 
 
-def install_markdown(facts, plain_md):
+def install_entries(facts):
     entries = facts.get("package_installs", [])
-    if not entries:
-        return ""
-    if not facts["evidence"].get("package_installs"):
+    if entries and not facts["evidence"].get("package_installs"):
         raise ValueError("Package manager installation requires evidence.")
-    labels = facts.get("labels", {})
-    parts = [f'## {plain_md(labels.get("installation", "Installation"))}\n']
     for entry in entries:
         label, command = entry["label"], entry["command"].strip()
         if not label.strip() or not command or any(ch in label for ch in "\r\n"):
             raise ValueError("Each package install needs a one-line label and a working command.")
+        yield label, command
+
+
+def install_markdown(facts, plain_md):
+    parts = []
+    for label, command in install_entries(facts):
         fence = "`" * max(3, max((len(run) for run in re.findall(r"`+", command)), default=0) + 1)
         parts.append(f"{plain_md(label)}\n\n{fence}\n{command}\n{fence}\n")
-    return "\n".join(parts) + "\n"
+    if not parts:
+        return ""
+    if guide := facts.get("install_guide"):
+        parts.append(f'[{plain_md(facts.get("labels", {}).get("install_guide", "Other install methods"))}]({guide})\n')
+    heading = plain_md(facts.get("labels", {}).get("installation", "Installation"))
+    return "\n".join([f"## {heading}\n", *parts]) + "\n"
+
+
+def install_html(facts):
+    items = "".join(
+        f'<h3>{escape(label)}</h3><pre tabindex="0"><code>{escape(command)}</code></pre>'
+        for label, command in install_entries(facts)
+    )
+    if not items:
+        return ""
+    if guide := facts.get("install_guide"):
+        label = facts.get("labels", {}).get("install_guide", "Other install methods")
+        items += f'<p><a href="{escape(guide)}">{escape(label)}</a></p>'
+    heading = escape(facts.get("labels", {}).get("installation", "Installation"))
+    return f'<section id="installation"><h2>{heading}</h2>{items}</section>'
 
 
 def package_drafts(facts):

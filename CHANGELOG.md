@@ -2,6 +2,11 @@
 
 ## 0.5.0 (unreleased)
 
+- Generate a short README and project site: name, latest version, description, installation commands and first command. Demos, sections and results now render only through template overrides.
+- Add `version`, `service` and `install_guide` facts, and show `package_installs` on the project site.
+- Ask who the audience is, beginners or power users, when the session and project do not say.
+- List install commands for the five most used coding agents for agent skills, and shorten this repository's own README and site.
+
 - Require user review and confirmation of the final material and verification results before publishing, including package submissions.
 - Show the provider's error message when an evaluation request fails.
 
