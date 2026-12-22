@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.5.0 (unreleased)
+## 0.5.0 (2026-12-22)
 
 - Generate a short README and project site: name, latest version, description, installation commands and first command. Demos, sections and results now render only through template overrides.
 - Add `version`, `service` and `install_guide` facts, and show `package_installs` on the project site.

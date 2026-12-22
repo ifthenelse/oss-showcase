@@ -44,7 +44,7 @@
   },
   "code_language": "text",
   "schema_type": "SoftwareSourceCode",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "package_installs": [
     {
       "label": "Claude Code",
