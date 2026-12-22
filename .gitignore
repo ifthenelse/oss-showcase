@@ -17,6 +17,8 @@ __pycache__/
 .claude/settings.local.json
 .claude/worktrees/
 
+/evals/results/
+
 # Local launch planning and handoff
 /.agents/product-marketing.md
 /.agents/showcase/research.md
