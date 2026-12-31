@@ -40,5 +40,5 @@ footer { border-top: 2px solid var(--ink); padding-block: 1rem 2.5rem; font-size
   .wrap { width: calc(100% - 2rem); }
   .hero { grid-template-columns: 1fr; gap: 1.5rem; }
   .hero img { max-width: min(11rem, 52vw); justify-self: start; }
-  .row { grid-template-columns: 1fr; padding-bottom: 2rem; }
+  .row { grid-template-columns: minmax(0, 1fr); padding-bottom: 2rem; }
 }
