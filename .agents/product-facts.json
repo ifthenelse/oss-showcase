@@ -65,6 +65,18 @@
     {
       "label": "Antigravity",
       "command": "npx skills add ifthenelse/oss-showcase --skill oss-showcase -a antigravity"
+    },
+    {
+      "label": "Continue",
+      "command": "npx skills add ifthenelse/oss-showcase --skill oss-showcase -a continue"
+    },
+    {
+      "label": "Goose",
+      "command": "npx skills add ifthenelse/oss-showcase --skill oss-showcase -a goose"
+    },
+    {
+      "label": "Hermes Agent",
+      "command": "npx skills add ifthenelse/oss-showcase --skill oss-showcase -a hermes-agent -g"
     }
   ],
   "install_guide": "https://github.com/ifthenelse/oss-showcase/blob/main/docs/install.md"

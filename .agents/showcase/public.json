@@ -1,10 +1,11 @@
 {
   "files": {
+    "assets/icon.png": "7da1763105f98c80939846afacb16b2dcf54f582344fdb98ae03332ae2250b15",
     "assets/otto-s-favicon.svg": "ef44816254c1c5ae1b6eed01366cde03b57a96a7779063b75fbf572a85bbb0eb",
     "assets/otto-s.svg": "42cfcf3b74b5390aa40722edc646e56af5763b8f54eeea2e123bbe2bb140bd69",
-    "assets/showcase.css": "e29e1f5cb89e27fa7249d865d7349bd3ed9b2f76b4ba08ef2bf48721f2ce6fd1",
+    "assets/showcase.css": "3bcc55d20b867245b23593ba19936bb47ae770a41a84c68ea1bd42c12741628f",
     "assets/social.png": "9a8e98e3eb745406ecb58c29ddd95244fa33ff0bb22406d622f71cf9049f593b",
-    "index.html": "a3196a1b28868b7fb4fa1e67c03774835d51d6bf3689936ccf290679b3cd2761",
+    "index.html": "fc74f6528e18bf53d4189ee2134ea0a6f5d5d5a805c5d36b72eb85b166de7cc4",
     "sitemap.xml": "5f0ccb7c3b618db22536f958dea79cbc2c113ab0c37a5424a58a1a023771609c"
   },
   "url": "https://ifthenelse.github.io/oss-showcase/"

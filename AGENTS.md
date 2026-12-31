@@ -60,3 +60,11 @@ Goal: fast PR feedback, minimal wasted runner minutes, no loss of safety. Applie
 - **Hygiene**: `timeout-minutes` on every job, least-privilege `permissions`, actions pinned to commit SHAs.
 - **After changes**: update the ruleset's required status checks if job names or matrix entries changed (a job skipped by `if` counts as passed), then re-measure and report before/after run time and minutes per merged PR.
 <!-- hardening:ci:end -->
+
+<!-- tech-budget:begin -->
+## Tech budget (GitHub, OpenAI, Mistral, Claude)
+- **Budget**: zero extra spend per month beyond subscriptions already paid.
+- Before anything billable (CI on private repos, API calls, credits), check the remaining budget with the `tech-budget` skill. Unknown spend: ask first.
+- Never buy credits, enable pay-as-you-go or raise a spending limit without the user's explicit yes.
+- **Architecture**: use `/engineering:architecture`, if available, for efficiency and performance with minimal tokens.
+<!-- tech-budget:end -->

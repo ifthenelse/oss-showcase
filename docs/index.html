@@ -3,39 +3,54 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>OSS Showcase</title>
-  <meta name="description" content="An agent skill that prepares a README, demo, project site, release workflows and launch drafts for a working open source project.">
-  <link rel="canonical" href="https://ifthenelse.github.io/oss-showcase/">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Prepare a README, demo, project site, release workflows and launch drafts for a working open source project.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="OSS Showcase">
-  <meta property="og:description" content="An agent skill that prepares a README, demo, project site, release workflows and launch drafts for a working open source project.">
+  <meta property="og:description" content="Prepare a README, demo, project site, release workflows and launch drafts for a working open source project.">
   <meta property="og:url" content="https://ifthenelse.github.io/oss-showcase/">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta property="og:image" content="https://ifthenelse.github.io/oss-showcase/assets/social.png">
-  <meta property="og:image:alt" content="OSS Showcase and the Claude Desktop approval screen. Your code runs. Show people how.">
-  <meta name="twitter:image" content="https://ifthenelse.github.io/oss-showcase/assets/social.png">
-  <meta name="twitter:image:alt" content="OSS Showcase and the Claude Desktop approval screen. Your code runs. Show people how.">
-  <link rel="icon" href="assets/otto-s-favicon.svg">
+  <meta property="og:image" content="assets/social.png">
+  <title>OSS Showcase</title>
+  <link rel="canonical" href="https://ifthenelse.github.io/oss-showcase/">
+  <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="stylesheet" href="assets/showcase.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "url": "https://ifthenelse.github.io/oss-showcase/", "name": "OSS Showcase", "description": "An agent skill that prepares a README, demo, project site, release workflows and launch drafts for a working open source project."}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "url": "https://ifthenelse.github.io/oss-showcase/", "name": "OSS Showcase", "description": "Prepare a README, demo, project site, release workflows and launch drafts for a working open source project.", "codeRepository": "https://github.com/ifthenelse/oss-showcase"}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="wrap">
-    <nav aria-label="Primary"><a href="#quickstart">Usage</a> <a href="https://github.com/ifthenelse/oss-showcase">Repository</a></nav>
+  <header>
+    <div class="wrap top">
+      <a class="brand" href="./">OSS Showcase</a>
+      <nav aria-label="Project">
+        <a href="#install">Install</a>
+        <a href="#use">Usage</a>
+        <a href="https://github.com/ifthenelse/oss-showcase">GitHub ↗</a>
+      </nav>
+    </div>
   </header>
   <main class="wrap" id="main">
-    <h1>OSS Showcase</h1>
-    <img class="logo" src="assets/otto-s.svg" alt="">
-    <p class="intro">An agent skill that prepares a README, demo, project site, release workflows and launch drafts for a working open source project.</p>
-    
-    <p class="version">Latest version: 0.5.0</p>
-    <section id="installation"><h2>Installation</h2><h3>Claude Code</h3><pre tabindex="0"><code>npx skills add ifthenelse/oss-showcase --skill oss-showcase -a claude-code</code></pre><h3>GitHub Copilot</h3><pre tabindex="0"><code>npx skills add ifthenelse/oss-showcase --skill oss-showcase -a github-copilot</code></pre><h3>Codex</h3><pre tabindex="0"><code>npx skills add ifthenelse/oss-showcase --skill oss-showcase -a codex</code></pre><h3>Cursor</h3><pre tabindex="0"><code>npx skills add ifthenelse/oss-showcase --skill oss-showcase -a cursor</code></pre><h3>Antigravity</h3><pre tabindex="0"><code>npx skills add ifthenelse/oss-showcase --skill oss-showcase -a antigravity</code></pre><p><a href="https://github.com/ifthenelse/oss-showcase/blob/main/docs/install.md">Other install methods</a></p></section>
-    <section id="quickstart">
+    <section class="hero" aria-labelledby="title">
+      <h1 id="title">OSS<br>Showcase</h1>
+      <img src="assets/icon.png" width="384" height="384" alt="">
+      <p class="intro">Prepare a README, demo, project site, release workflows and launch drafts for a working open source project.</p>
+    </section>
+    <section class="row" id="install">
+      <h2>Install</h2>
+      <div>
+        <pre tabindex="0"><code>npx skills add ifthenelse/oss-showcase --skill oss-showcase -a codex</code></pre>
+        <p><a href="https://github.com/ifthenelse/oss-showcase/blob/main/docs/install.md">Installation guide</a> for Codex, Claude Code, Continue, Cursor, Goose, Hermes Agent, Aider and Ollama.</p>
+      </div>
+    </section>
+    <section class="row" id="use">
       <h2>Usage</h2>
-      <p>Open your project in the agent and run this command. In Codex, type $oss-showcase instead.</p>
-      <pre><code>/oss-showcase</code></pre>
+      <div>
+        <p>In your project, ask your agent:</p>
+        <p><strong>Use OSS Showcase to review this project and draft a README and demo plan.</strong></p>
+        <p>Use Python 3.10 or later for the bundled generator and site validation.</p>
+        <p><a href="https://github.com/ifthenelse/oss-showcase/blob/main/SKILL.md">Read the skill ↗</a></p>
+      </div>
     </section>
   </main>
+  <footer class="wrap"><a href="https://github.com/ifthenelse/oss-showcase/tags">Version tags ↗</a></footer>
 </body>
 </html>

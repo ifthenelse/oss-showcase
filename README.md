@@ -4,7 +4,7 @@
 
 An agent skill that prepares a README, demo, project site, release workflows and launch drafts for a working open source project.
 
-Latest version: 0.5.0
+[Latest release](https://github.com/ifthenelse/oss-showcase/releases/latest)
 
 ## Installation
 
@@ -38,7 +38,7 @@ Antigravity
 npx skills add ifthenelse/oss-showcase --skill oss-showcase -a antigravity
 ```
 
-[Other install methods](https://github.com/ifthenelse/oss-showcase/blob/main/docs/install.md)
+[All supported clients and install methods](https://github.com/ifthenelse/oss-showcase/blob/main/docs/install.md)
 
 ## Usage
 
