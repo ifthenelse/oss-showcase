@@ -18,8 +18,9 @@ Use a dark default on GitHub Pages. Keep the accent for links, focus, and the de
 
 The mark pairs an angular S with an octagonal frame. Use the lime mark on its graphite tile so it reads on light and dark backgrounds. Keep at least one frame stroke of clear space around standalone placements.
 
-- [Horizontal lockup](../docs/assets/oss-showcase-lockup.svg) for the README. Use it at 240 px wide or larger.
-- [Otto S tile](../docs/assets/otto-s.svg) for the Pages header and large Codex skill icon. Use it at 32 px or larger.
+- [Square icon](../docs/assets/icon.png) for the README and project site. Use it at up to 300 px per side.
+- [Horizontal lockup](../docs/assets/oss-showcase-lockup.svg) for wide placements. Use it at 240 px wide or larger.
+- [Otto S tile](../docs/assets/otto-s.svg) for the large Codex skill icon. Use it at 32 px or larger.
 - [Small-size cut](../docs/assets/otto-s-favicon.svg) for the favicon and small Codex skill icon. It uses the same silhouette and simplified letter spacing at 16 px.
 
 ## Art direction
