@@ -10,12 +10,18 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  snyk:
+    if: github.repository == 'ifthenelse/oss-showcase' && github.ref_type == 'branch' && github.ref_name == github.event.repository.default_branch
+    uses: ./.github/workflows/snyk-release-audit.yml
+    secrets:
+      SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+
   verify:
     uses: ./.github/workflows/ci.yml
 
   release:
     if: github.repository == 'ifthenelse/oss-showcase' && github.ref == 'refs/heads/main'
-    needs: verify
+    needs: [verify, snyk]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
