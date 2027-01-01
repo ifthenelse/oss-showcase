@@ -19,3 +19,18 @@ The agent reads a target checkout and external research. A Python renderer turns
 The Security audit workflow checks changed Git history for secrets on pull requests and pushes, scans reachable history on schedule, checks GitHub Actions configuration, and compares packaged skill files with the canonical copies.
 
 Public scanner reports from [Snyk](https://skills.sh/ifthenelse/oss-showcase/oss-showcase/security/snyk), [Gen Agent Trust Hub](https://skills.sh/ifthenelse/oss-showcase/oss-showcase/security/agent-trust-hub), and [Socket](https://skills.sh/ifthenelse/oss-showcase/oss-showcase/security/socket).
+
+## Snyk release gate
+
+GitHub release workflows scan the exact commit before publishing. Configure
+`SNYK_TOKEN` as a GitHub Actions secret in each repository. The audit can also
+run separately by dispatching **Snyk release audit** on the default branch.
+
+The gate scans both skill entry points and their resources from a snapshot of
+tracked files. Snyk receives the submitted skill content for analysis. The
+workflow prints finding names and scores and fails on high or critical results
+(scores of 600 or greater), missing results, and scanner or authentication
+errors. Low and medium scores remain visible in the log. This scan does not
+refresh the public Skills.sh report.
+
+[Agent Scan JSON format](https://github.com/snyk/agent-scan/blob/v0.7.5/docs/json-output.md) · [Risk scores](https://github.com/snyk/agent-scan/blob/v0.7.5/docs/risks.md#risk-scores)

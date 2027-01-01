@@ -1,0 +1,56 @@
+name: Snyk release audit
+
+on:
+  workflow_call:
+    secrets:
+      SNYK_TOKEN:
+        required: true
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    if: github.repository == 'ifthenelse/oss-showcase' && github.ref_type == 'branch' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Fetch and verify Snyk Agent Scan
+        run: |
+          set -euo pipefail
+          scanner="$RUNNER_TEMP/snyk-agent-scan"
+          curl --fail --silent --show-error --location --retry 2 --max-time 120 \
+            --proto '=https' --proto-redir '=https' \
+            https://github.com/snyk/agent-scan/releases/download/v0.7.5/agent-scan-0.7.5-linux-x86_64 \
+            --output "$scanner"
+          printf '%s  %s\n' 23df557983be6cf74b2ecd3720f2f1caa9b47011f1985ed344402e35faf3d3d6 "$scanner" | sha256sum --check
+          chmod 700 "$scanner"
+      - name: Stage the published skill files
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/snyk-source"
+          git archive "$GITHUB_SHA" | tar -xf - -C "$RUNNER_TEMP/snyk-source"
+          if [[ -n "$(find "$RUNNER_TEMP/snyk-source" -type l -print -quit)" ]]; then
+            echo '::error::The release source contains a symlink. Scan blocked.'
+            exit 1
+          fi
+      - name: Analyze the skill
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$SNYK_TOKEN" ]]; then
+            echo '::error::Configure the GitHub Actions secret SNYK_TOKEN before publishing a release.'
+            exit 1
+          fi
+          cd "$RUNNER_TEMP/snyk-source"
+          # Explicit SKILL.md paths keep MCP discovery outside the scan scope.
+          "$RUNNER_TEMP/snyk-agent-scan" scan --json --show-analysis-results \
+            ./SKILL.md ./skills/oss-showcase/SKILL.md > "$RUNNER_TEMP/snyk-result.json"
+      - name: Enforce the release policy
+        run: python3 .github/scripts/check-snyk-result.py "$RUNNER_TEMP/snyk-result.json" oss-showcase
