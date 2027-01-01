@@ -42,3 +42,17 @@ footer { border-top: 2px solid var(--ink); padding-block: 1rem 2.5rem; font-size
   .hero img { max-width: min(11rem, 52vw); justify-self: start; }
   .row { grid-template-columns: minmax(0, 1fr); padding-bottom: 2rem; }
 }
+
+.install-commands { margin: 0 0 1rem; }
+.install-commands div {
+  display: grid;
+  grid-template-columns: minmax(8rem, 1fr) minmax(0, 3fr);
+  gap: .25rem 1rem;
+  padding-block: .65rem;
+  border-top: 1px solid var(--line);
+}
+.install-commands dt { font-weight: 700; }
+.install-commands dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 43rem) {
+  .install-commands div { grid-template-columns: minmax(0, 1fr); }
+}

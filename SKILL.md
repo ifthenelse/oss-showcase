@@ -1,6 +1,6 @@
 ---
 name: oss-showcase
-description: Get a working open source project ready to share with a README, demo, project site, release workflows, package recipes, and a launch plan. Use for first launches, release updates, audience and competitor research, or reviewing and publishing project materials.
+description: Prepare a README, demo, project site, release workflows, package recipes and launch drafts for a working open source project. Use for first launches, release updates, audience research and reviewing or publishing project materials.
 ---
 
 # OSS Showcase

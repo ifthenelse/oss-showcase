@@ -1,7 +1,7 @@
 {
   "profile": "skill",
   "name": "OSS Showcase",
-  "summary": "An agent skill that prepares a README, demo, project site, release workflows and launch drafts for a working open source project.",
+  "summary": "Agent skill for preparing open source launches with a README, demo, project site, release workflows, package recipes and launch drafts.",
   "social_tagline": "Your code runs. Show people how.",
   "repo_url": "https://github.com/ifthenelse/oss-showcase",
   "site_url": "https://ifthenelse.github.io/oss-showcase/",
@@ -9,7 +9,7 @@
   "labels": {
     "quickstart": "Usage"
   },
-  "setup": "Open your project in the agent and run this command. In Codex, type $oss-showcase instead.",
+  "setup": "Open your project in the agent and ask it to use oss-showcase.",
   "example": "/oss-showcase",
   "evidence": {
     "summary": [
@@ -32,7 +32,7 @@
   },
   "assets": {
     "logo": {
-      "path": "assets/otto-s.svg"
+      "path": "assets/icon.png"
     },
     "favicon": {
       "path": "assets/otto-s-favicon.svg"
@@ -47,24 +47,52 @@
   "version": "0.5.1",
   "package_installs": [
     {
+      "label": "Skills.sh",
+      "command": "npx skills add ifthenelse/oss-showcase --skill oss-showcase"
+    },
+    {
       "label": "Claude Code",
       "command": "npx skills add ifthenelse/oss-showcase --skill oss-showcase -a claude-code"
-    },
-    {
-      "label": "GitHub Copilot",
-      "command": "npx skills add ifthenelse/oss-showcase --skill oss-showcase -a github-copilot"
-    },
-    {
-      "label": "Codex",
-      "command": "npx skills add ifthenelse/oss-showcase --skill oss-showcase -a codex"
     },
     {
       "label": "Cursor",
       "command": "npx skills add ifthenelse/oss-showcase --skill oss-showcase -a cursor"
     },
     {
+      "label": "Codex",
+      "command": "npx skills add ifthenelse/oss-showcase --skill oss-showcase -a codex"
+    },
+    {
+      "label": "GitHub Copilot",
+      "command": "npx skills add ifthenelse/oss-showcase --skill oss-showcase -a github-copilot"
+    },
+    {
+      "label": "Windsurf",
+      "command": "npx skills add ifthenelse/oss-showcase --skill oss-showcase -a windsurf"
+    },
+    {
+      "label": "Gemini CLI",
+      "command": "npx skills add ifthenelse/oss-showcase --skill oss-showcase -a gemini-cli"
+    },
+    {
+      "label": "Cline",
+      "command": "npx skills add ifthenelse/oss-showcase --skill oss-showcase -a cline"
+    },
+    {
+      "label": "Amp",
+      "command": "npx skills add ifthenelse/oss-showcase --skill oss-showcase -a amp"
+    },
+    {
       "label": "Antigravity",
       "command": "npx skills add ifthenelse/oss-showcase --skill oss-showcase -a antigravity"
+    },
+    {
+      "label": "OpenClaw",
+      "command": "npx skills add ifthenelse/oss-showcase --skill oss-showcase -a openclaw"
+    },
+    {
+      "label": "Hermes Agent",
+      "command": "npx skills add ifthenelse/oss-showcase --skill oss-showcase -a hermes-agent --global"
     },
     {
       "label": "Continue",
@@ -73,10 +101,6 @@
     {
       "label": "Goose",
       "command": "npx skills add ifthenelse/oss-showcase --skill oss-showcase -a goose"
-    },
-    {
-      "label": "Hermes Agent",
-      "command": "npx skills add ifthenelse/oss-showcase --skill oss-showcase -a hermes-agent -g"
     }
   ],
   "install_guide": "https://github.com/ifthenelse/oss-showcase/blob/main/docs/install.md"
