@@ -1,0 +1,14 @@
+# $title
+
+$logo
+$summary
+
+${service}${version}${package_installs}## $quickstart
+
+$setup
+
+$fence$code_language
+$example
+$fence
+
+[Project website]($canonical)

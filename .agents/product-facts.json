@@ -47,60 +47,12 @@
   "version": "0.5.1",
   "package_installs": [
     {
+      "label": "Codex marketplace",
+      "command": "codex plugin marketplace add ifthenelse/oss-showcase"
+    },
+    {
       "label": "Skills.sh",
       "command": "npx skills add ifthenelse/oss-showcase --skill oss-showcase"
-    },
-    {
-      "label": "Claude Code",
-      "command": "npx skills add ifthenelse/oss-showcase --skill oss-showcase -a claude-code"
-    },
-    {
-      "label": "Cursor",
-      "command": "npx skills add ifthenelse/oss-showcase --skill oss-showcase -a cursor"
-    },
-    {
-      "label": "Codex",
-      "command": "npx skills add ifthenelse/oss-showcase --skill oss-showcase -a codex"
-    },
-    {
-      "label": "GitHub Copilot",
-      "command": "npx skills add ifthenelse/oss-showcase --skill oss-showcase -a github-copilot"
-    },
-    {
-      "label": "Windsurf",
-      "command": "npx skills add ifthenelse/oss-showcase --skill oss-showcase -a windsurf"
-    },
-    {
-      "label": "Gemini CLI",
-      "command": "npx skills add ifthenelse/oss-showcase --skill oss-showcase -a gemini-cli"
-    },
-    {
-      "label": "Cline",
-      "command": "npx skills add ifthenelse/oss-showcase --skill oss-showcase -a cline"
-    },
-    {
-      "label": "Amp",
-      "command": "npx skills add ifthenelse/oss-showcase --skill oss-showcase -a amp"
-    },
-    {
-      "label": "Antigravity",
-      "command": "npx skills add ifthenelse/oss-showcase --skill oss-showcase -a antigravity"
-    },
-    {
-      "label": "OpenClaw",
-      "command": "npx skills add ifthenelse/oss-showcase --skill oss-showcase -a openclaw"
-    },
-    {
-      "label": "Hermes Agent",
-      "command": "npx skills add ifthenelse/oss-showcase --skill oss-showcase -a hermes-agent --global"
-    },
-    {
-      "label": "Continue",
-      "command": "npx skills add ifthenelse/oss-showcase --skill oss-showcase -a continue"
-    },
-    {
-      "label": "Goose",
-      "command": "npx skills add ifthenelse/oss-showcase --skill oss-showcase -a goose"
     }
   ],
   "install_guide": "https://github.com/ifthenelse/oss-showcase/blob/main/docs/install.md"

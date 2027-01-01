@@ -37,26 +37,23 @@
     <section class="row" id="install">
       <h2>Install</h2>
       <div>
-        <p>Run a command from your project directory with Node.js 22.20 or later and npm.</p>
-        <p><a href="https://skills.sh/ifthenelse/oss-showcase/oss-showcase">Find OSS Showcase on Skills.sh</a>. Run this command to choose an agent.</p>
+        <p>Choose an installation method for your agent.</p>
+        <h3>Codex marketplace</h3>
+        <pre tabindex="0"><code>codex plugin marketplace add ifthenelse/oss-showcase
+codex plugin add oss-showcase@oss-showcase</code></pre>
+        <h3>Claude Code marketplace</h3>
+        <pre tabindex="0"><code>/plugin marketplace add ifthenelse/oss-showcase
+/plugin install oss-showcase@oss-showcase</code></pre>
+        <h3>Gemini CLI</h3>
+        <pre tabindex="0"><code>gemini skills install https://github.com/ifthenelse/oss-showcase.git --scope workspace</code></pre>
+        <h3>Other agents</h3>
+        <p>For Cursor, GitHub Copilot, Windsurf, Cline, Amp, Antigravity, OpenClaw, Goose or Hermes Agent, run this from your project:</p>
+        <pre tabindex="0"><code>mkdir -p .agents/skills
+git clone https://github.com/ifthenelse/oss-showcase.git .agents/skills/oss-showcase</code></pre>
+        <p>For Continue, use <code>.continue/skills</code> as the directory.</p>
+        <h3>Skills.sh</h3>
         <pre tabindex="0"><code>npx skills add ifthenelse/oss-showcase --skill oss-showcase</code></pre>
-        <dl class="install-commands" aria-label="Commands by agent">
-          <div><dt>Claude Code</dt><dd><code>npx skills add ifthenelse/oss-showcase --skill oss-showcase -a claude-code</code></dd></div>
-          <div><dt>Cursor</dt><dd><code>npx skills add ifthenelse/oss-showcase --skill oss-showcase -a cursor</code></dd></div>
-          <div><dt>Codex</dt><dd><code>npx skills add ifthenelse/oss-showcase --skill oss-showcase -a codex</code></dd></div>
-          <div><dt>GitHub Copilot</dt><dd><code>npx skills add ifthenelse/oss-showcase --skill oss-showcase -a github-copilot</code></dd></div>
-          <div><dt>Windsurf</dt><dd><code>npx skills add ifthenelse/oss-showcase --skill oss-showcase -a windsurf</code></dd></div>
-          <div><dt>Gemini CLI</dt><dd><code>npx skills add ifthenelse/oss-showcase --skill oss-showcase -a gemini-cli</code></dd></div>
-          <div><dt>Cline</dt><dd><code>npx skills add ifthenelse/oss-showcase --skill oss-showcase -a cline</code></dd></div>
-          <div><dt>Amp</dt><dd><code>npx skills add ifthenelse/oss-showcase --skill oss-showcase -a amp</code></dd></div>
-          <div><dt>Antigravity</dt><dd><code>npx skills add ifthenelse/oss-showcase --skill oss-showcase -a antigravity</code></dd></div>
-          <div><dt>OpenClaw</dt><dd><code>npx skills add ifthenelse/oss-showcase --skill oss-showcase -a openclaw</code></dd></div>
-          <div><dt>Hermes Agent</dt><dd><code>npx skills add ifthenelse/oss-showcase --skill oss-showcase -a hermes-agent --global</code></dd></div>
-          <div><dt>Continue</dt><dd><code>npx skills add ifthenelse/oss-showcase --skill oss-showcase -a continue</code></dd></div>
-          <div><dt>Goose</dt><dd><code>npx skills add ifthenelse/oss-showcase --skill oss-showcase -a goose</code></dd></div>
-        </dl>
-        <p>Hermes Agent installs globally in its active profile. Open or reload your agent and ask it to use <code>oss-showcase</code>.</p>
-        <p><a href="https://github.com/ifthenelse/oss-showcase/blob/main/docs/install.md">Aider, manual installation and prerequisites</a></p>
+        <p><a href="https://github.com/ifthenelse/oss-showcase/blob/main/docs/install.md">Aider and prerequisites</a></p>
       </div>
     </section>
     <section class="row" id="use">

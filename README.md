@@ -8,32 +8,52 @@ Agent skill for preparing open source launches with a README, demo, project site
 
 ## Installation
 
-[Find OSS Showcase on Skills.sh](https://skills.sh/ifthenelse/oss-showcase/oss-showcase).
+### Codex marketplace
 
-Run one command from your project directory with Node.js 22.20 or later and npm. The Skills.sh command prompts you to select an agent. The other commands target a specific client.
+```sh
+codex plugin marketplace add ifthenelse/oss-showcase
+codex plugin add oss-showcase@oss-showcase
+```
 
-| Install via | Command |
+### Claude Code marketplace
+
+Inside Claude Code, run:
+
+```text
+/plugin marketplace add ifthenelse/oss-showcase
+/plugin install oss-showcase@oss-showcase
+```
+
+### Gemini CLI
+
+```sh
+gemini skills install https://github.com/ifthenelse/oss-showcase.git --scope workspace
+```
+
+### Other agents
+
+In the root of your project, choose the skill directory for your client and clone the repository into it. These are project-level skill directories.
+
+| Agents | Directory |
 | --- | --- |
-| Skills.sh | `npx skills add ifthenelse/oss-showcase --skill oss-showcase` |
-| Claude Code | `npx skills add ifthenelse/oss-showcase --skill oss-showcase -a claude-code` |
-| Cursor | `npx skills add ifthenelse/oss-showcase --skill oss-showcase -a cursor` |
-| Codex | `npx skills add ifthenelse/oss-showcase --skill oss-showcase -a codex` |
-| GitHub Copilot | `npx skills add ifthenelse/oss-showcase --skill oss-showcase -a github-copilot` |
-| Windsurf | `npx skills add ifthenelse/oss-showcase --skill oss-showcase -a windsurf` |
-| Gemini CLI | `npx skills add ifthenelse/oss-showcase --skill oss-showcase -a gemini-cli` |
-| Cline | `npx skills add ifthenelse/oss-showcase --skill oss-showcase -a cline` |
-| Amp | `npx skills add ifthenelse/oss-showcase --skill oss-showcase -a amp` |
-| Antigravity | `npx skills add ifthenelse/oss-showcase --skill oss-showcase -a antigravity` |
-| OpenClaw | `npx skills add ifthenelse/oss-showcase --skill oss-showcase -a openclaw` |
-| Hermes Agent | `npx skills add ifthenelse/oss-showcase --skill oss-showcase -a hermes-agent --global` |
-| Continue | `npx skills add ifthenelse/oss-showcase --skill oss-showcase -a continue` |
-| Goose | `npx skills add ifthenelse/oss-showcase --skill oss-showcase -a goose` |
+| Cursor, GitHub Copilot, Windsurf, Cline, Amp, Antigravity, OpenClaw and Goose | `.agents/skills/` |
+| Continue | `.continue/skills/` |
+| Hermes Agent | `.agents/skills/` |
 
-Hermes Agent uses a global install in its active profile. Open or reload your agent in the target project and ask it to use `oss-showcase`. In Codex, you can invoke `$oss-showcase`. For GitHub Copilot, use an [Agent Skills-compatible client](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills).
+For example, to install in the shared project skill directory:
 
-The client list includes the ten featured on the [Skills.sh homepage](https://skills.sh), plus Hermes Agent, Continue and Goose.
+```sh
+mkdir -p .agents/skills
+git clone https://github.com/ifthenelse/oss-showcase.git .agents/skills/oss-showcase
+```
 
-[Aider, manual installation and prerequisites](docs/install.md)
+For Continue, replace `.agents/skills` in both commands with `.continue/skills`. Open a new agent session and ask it to use `oss-showcase`. See the [installation guide](docs/install.md) for Aider and prerequisites.
+
+### Skills.sh
+
+```sh
+npx skills add ifthenelse/oss-showcase --skill oss-showcase
+```
 
 ## Usage
 

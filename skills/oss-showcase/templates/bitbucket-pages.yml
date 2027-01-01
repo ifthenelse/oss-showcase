@@ -1,0 +1,24 @@
+pipelines:
+  custom:
+    oss-showcase-pages:
+      - step:
+          name: Publish reviewed files to the workspace website
+          image: python:3.12-bookworm
+          script:
+            - |
+              set -eu
+              test "${BITBUCKET_BRANCH:-}" = $source_branch
+              python3 .agents/showcase/validate.py --stage _showcase_site
+              export GIT_SSH_COMMAND='ssh -o BatchMode=yes -o StrictHostKeyChecking=yes'
+              website=$(mktemp -d)
+              git clone "$website_repo" "$website"
+              destination="$website/$website_folder"
+              test ! -L "$destination"
+              mkdir -p "$destination"
+              test -z "$(find "$destination" -name .git -prune -o -type l -print -quit)"
+              cp -R _showcase_site/. "$destination/"
+              git -C "$website" add -- "$website_folder"
+              if ! git -C "$website" diff --cached --quiet; then
+                git -C "$website" -c user.name='OSS Showcase' -c user.email='oss-showcase@users.noreply.bitbucket.org' commit -m 'docs: publish reviewed project site'
+                git -C "$website" push origin HEAD
+              fi

@@ -1,0 +1,23 @@
+trigger: none
+pr: none
+pool:
+  vmImage: ubuntu-latest
+variables:
+  ossShowcaseSourceBranch: $source_branch
+stages:
+  - stage: Pages
+    condition: and(succeeded(), eq(variables['Build.Reason'], 'Manual'), eq(variables['Build.SourceBranch'], format('refs/heads/{0}', variables['ossShowcaseSourceBranch'])))
+    jobs:
+      - job: Publish
+        steps:
+          - checkout: self
+            persistCredentials: false
+          - script: python3 .agents/showcase/validate.py --stage _showcase_site
+            displayName: Stage reviewed public files
+          - task: AzureStaticWebApp@0
+            displayName: Deploy to the configured Azure Static Web App
+            inputs:
+              app_location: _showcase_site
+              skip_app_build: true
+              skip_api_build: true
+              azure_static_web_apps_api_token: $(OSS_SHOWCASE_AZURE_DEPLOYMENT_TOKEN)
