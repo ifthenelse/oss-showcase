@@ -11,7 +11,7 @@ computer, chosen as a Raspberry Pi 5 with 16 GB.
 
 ## Decision
 
-Generate drafts with a local Ollama model on a schedule on that computer and
+Generate drafts with a local model on a schedule on that computer and
 score them with deterministic checks. CI only tests the scoring code.
 
 ## Alternatives considered

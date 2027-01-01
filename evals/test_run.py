@@ -32,14 +32,14 @@ class Evaluation(unittest.TestCase):
         self.assertEqual(summary["kpis"]["facts"], 0.0)
         self.assertEqual(summary["tokens_per_second"], 5.0)
 
-    @patch("run.urllib.request.urlopen")
+    @patch.dict("os.environ", {"OSS_EVAL_COMMAND": "local-runner --json"})
+    @patch("run.subprocess.run")
     def test_request_stays_local_and_reproducible(self, send):
-        send.return_value.__enter__.return_value.read.return_value = '{"response": "ok"}'
+        send.return_value.stdout = '{"response": "ok"}'
         self.assertEqual(generate("m", "s", "p", 2)["response"], "ok")
-        request = send.call_args.args[0]
-        self.assertEqual(request.host, "127.0.0.1:11434")
-        body = json.loads(request.data)
-        self.assertEqual((body["stream"], body["think"], body["options"]["seed"]), (False, False, 2))
+        self.assertEqual(send.call_args.args[0], ["local-runner", "--json"])
+        self.assertEqual(json.loads(send.call_args.kwargs["input"]),
+                         dict(model="m", system="s", prompt="p", seed=2))
 
 
 if __name__ == "__main__":
