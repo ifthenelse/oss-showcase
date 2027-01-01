@@ -76,6 +76,10 @@ class Page(HTMLParser):
         a = dict(attrs)
         if any(k.startswith("on") for k in a):
             raise ValueError("Inline event handlers are outside the static starter contract.")
+        if tag == "meta" and (a.get("http-equiv") or "").strip().lower() == "refresh":
+            raise ValueError("Automatic redirects are outside the static starter contract.")
+        if tag == "form" or {"action", "formaction", "srcdoc", "srcset", "ping"} & a.keys():
+            raise ValueError("Forms and indirect requests are outside the static starter contract.")
         if tag == "html":
             self.lang = a.get("lang")
         if tag == "title":
@@ -115,6 +119,23 @@ class Page(HTMLParser):
             self.schema_buffer = None
 
 
+def check_svg(data):
+    # SVG files are also reachable as standalone documents on Pages.
+    root = ElementTree.fromstring(data)
+    for element in root.iter():
+        tag = element.tag.rsplit("}", 1)[-1].lower()
+        if tag in {"script", "foreignobject", "style", "animate", "set", "animatetransform", "animatemotion"}:
+            raise ValueError(f"Active SVG element is outside the static starter contract: {tag}")
+        for key, value in element.attrib.items():
+            name = key.rsplit("}", 1)[-1].lower()
+            if name.startswith("on") or name in {"style", "base"}:
+                raise ValueError(f"Active SVG attribute is outside the static starter contract: {name}")
+            if name in {"href", "src"} and not re.fullmatch(r"#[A-Za-z0-9_.:-]+", value):
+                raise ValueError("SVG references must stay inside the document.")
+            if "url(" in value.lower() and not re.fullmatch(r"url\(#[A-Za-z0-9_.:-]+\)", value):
+                raise ValueError("SVG paint references must stay inside the document.")
+
+
 def check_site(url, files):
     base = https_url(url)
     if not url.endswith("/"):
@@ -127,6 +148,8 @@ def check_site(url, files):
             raise ValueError(f"Invalid public file: {name}")
         if name.endswith((".html", ".css", ".xml", ".txt", ".svg")) and SECRET_PATTERN.search(data):
             raise ValueError(f"Potential secret in {name}; review locally.")
+        if name.endswith(".svg"):
+            check_svg(data)
     page = Page()
     page.feed(files["index.html"].decode("utf-8"))
     page.close()
