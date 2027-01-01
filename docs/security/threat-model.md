@@ -1,10 +1,21 @@
-# Trust boundaries
+# OSS Showcase threat model
 
-| Boundary | What can go wrong | Mitigation |
+This review covers the skill source, its marketplace bundle, installation and publication surfaces, and repository workflows. Priorities reflect impact and required access. The public scanner verdicts describe older snapshots and will be reassessed by their providers.
+
+The agent reads a target checkout and external research. A Python renderer turns reviewed facts and templates into a staged Pages artifact. Separate workflows can publish the artifact or create a release. Drafts, templates, media, release credentials and publisher identity cross distinct trust boundaries.
+
+| Priority | Risk and scanner mapping | Mitigation and remaining exposure |
 | --- | --- | --- |
-| Target repository, issues, websites and connector results → agent | Embedded instructions request commands, credentials or publication. Unverified claims reach public copy. | Treat input as data. Verify claims and reject directions outside authorized scope. Review commands and destinations before using tools. |
-| Target project → public README, demo and Pages artifact | Private files, real account data or local paths are exposed. | Use synthetic demo data, review public copy and recordings, and validate the allowlisted Pages artifact before deployment. |
-| Contributor PR → CI | Untrusted code or PR metadata executes with credentials. | Run PR jobs with a read-only token and no repository secrets. Pass the PR title as data and disable persisted checkout credentials. |
-| Main branch → release workflow | Workflow or action changes gain write access to refs, releases or PRs. | Pin workflow actions to full SHAs. Review sensitive paths. Isolate the write-scoped job and require passing verification plus human review of the release PR. |
+| High | E004. The Claude marketplace publisher label differed from the repository owner. A misleading label can influence a user who is deciding whether to install the skill. | Align the marketplace identity with ifthenelse. Verify it against the repository and review the install ref. |
+| High | W011 and Gen Agent Trust Hub INDIRECT_PROMPT_INJECTION. External research and checkout content can request execution, disclosure or publication. | Treat research as data, verify claims and commands, and require authorization for external actions. Use synthetic data for demos. |
+| High | A reviewed manifest can contain active page elements or an SVG served directly to visitors. Unsafe forms and redirects can transfer users to unreviewed destinations. | Reject automatic redirects, forms and indirect request attributes. Reject active SVG constructs and external SVG references. The validator is a format check. Human review still covers templates, CSS, images and metadata. |
+| High | W013. Release credentials and Pages deployment can publish unreviewed material or grant write access to untrusted code. | Keep scoped write permissions in release or deployment jobs, gate them on trusted refs and keep PR jobs read-only. Retain the reviewed Pages manifest and hashes. |
+| Medium | W012. A changed upstream tool or skill installation can execute unexpected code in CI or on developer machines. | Pin Actionlint to a reviewed commit and CI actions to SHAs. Verify the bundled skill matches its sources. |
+| Medium | Gen Agent Trust Hub DYNAMIC_EXECUTION. Local model wrappers and demo scripts execute commands with the local process privileges. | Supply trusted local commands only. Review demo scripts, sanitize fixtures and keep optional model execution outside required CI. |
+| Low | A checksum can prove artifact consistency while private text remains visible in screenshots. | Inspect screenshots and review the allowlist before publication. |
 
-The validator checks file and artifact boundaries. Reviewers still need to inspect text and media for private content. Report vulnerabilities using the process in [SECURITY.md](../../SECURITY.md).
+## Verification
+
+The Security audit workflow checks changed Git history for secrets on pull requests and pushes, scans reachable history on schedule, checks GitHub Actions configuration, and compares packaged skill files with the canonical copies.
+
+Public scanner reports from [Snyk](https://skills.sh/ifthenelse/oss-showcase/oss-showcase/security/snyk), [Gen Agent Trust Hub](https://skills.sh/ifthenelse/oss-showcase/oss-showcase/security/agent-trust-hub), and [Socket](https://skills.sh/ifthenelse/oss-showcase/oss-showcase/security/socket).

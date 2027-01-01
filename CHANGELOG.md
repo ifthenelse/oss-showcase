@@ -2,6 +2,7 @@
 
 ## 0.6.0 (2027-01-01)
 
+- Harden local skill installation or publication and add a security audit workflow.
 - Add a Codex plugin marketplace and native installation guidance.
 - Refresh the social image.
 
