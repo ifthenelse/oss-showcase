@@ -20,23 +20,28 @@ that model. Tools, installs and publishing are not exercised.
 
 ## Set up a Raspberry Pi 5 (16 GB)
 
-Use a 64-bit OS. Install Git and [Ollama](https://ollama.com/download/linux),
-then run:
+Use a 64-bit OS with Git and Python 3.10 or later. Set `OSS_EVAL_COMMAND` to
+a local model runner or wrapper command. The runner receives one JSON object on
+standard input with `model`, `system`, `prompt` and `seed`. It must write one JSON
+object to standard output with the draft in `response`. It can include
+`eval_count` (tokens) and `eval_duration` (nanoseconds) for speed reporting.
+Set `OSS_EVAL_MODEL` to the model identifier your runner expects.
 
 ```sh
 git clone https://github.com/ifthenelse/oss-showcase.git ~/oss-showcase
-ollama pull gemma4:e2b
-cd ~/oss-showcase && python3 evals/run.py
+cd ~/oss-showcase
+export OSS_EVAL_COMMAND=/path/to/local-model-wrapper
+export OSS_EVAL_MODEL=my-local-model
+python3 evals/run.py
 ```
-
-The first run shows how long one takes. Set `OSS_EVAL_MODEL=gemma4:e4b` to try
-the larger model.
 
 ## Run it on a schedule
 
 The box runs whatever is on `main`, so only point it at a repository you control.
 Keep it off GitHub Actions self-hosted runners, which would let a pull request
 run code on it.
+
+Put `OSS_EVAL_COMMAND` and `OSS_EVAL_MODEL` in `~/.config/oss-evals.env`.
 
 `~/.config/systemd/user/oss-evals.service`:
 
@@ -45,6 +50,7 @@ run code on it.
 Type=oneshot
 WorkingDirectory=%h/oss-showcase
 ExecStartPre=/usr/bin/git pull --ff-only
+EnvironmentFile=%h/.config/oss-evals.env
 ExecStart=/usr/bin/python3 evals/run.py
 ```
 

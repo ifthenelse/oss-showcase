@@ -2,7 +2,7 @@
 
 ## 0.5.1 (2026-12-31)
 
-- Document installing OSS Showcase across coding agents, including Aider and local Ollama models.
+- Document installing OSS Showcase across coding agents, including Aider.
 - Refresh the project landing page and add a compact site icon.
 
 ## 0.5.0 (2026-12-22)

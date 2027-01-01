@@ -1,15 +1,14 @@
-"""Score README drafts from a local Ollama model with plain code. No model output is executed."""
+"""Score README drafts from a local model with plain code. No model output is executed."""
 import datetime
 import json
 import os
 from pathlib import Path
 import re
+import shlex
 import subprocess
-import urllib.request
 
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "evals/results"
-URL = "http://127.0.0.1:11434/api/generate"
 SEEDS = (1, 2, 3)
 MAX_WORDS = 200
 VIRAL = ("game-changer", "game changer", "supercharge", "blazing", "revolutionary", "unleash",
@@ -37,13 +36,15 @@ def score(case, draft):
 
 
 def generate(model, system, prompt, seed):
-    body = {"model": model, "system": system, "prompt": prompt, "stream": False, "think": False,
-            "options": {"temperature": 0.3, "seed": seed, "num_ctx": 8192, "num_predict": 800}}
-    request = urllib.request.Request(URL, data=json.dumps(body).encode(),
-                                     headers={"Content-Type": "application/json"})
+    command = shlex.split(os.environ.get("OSS_EVAL_COMMAND", ""))
+    if not command:
+        raise SystemExit("Set OSS_EVAL_COMMAND to a local model wrapper. See evals/README.md.")
+    payload = dict(model=model, system=system, prompt=prompt, seed=seed)
     # A Pi 5 can take many minutes per draft.
-    with urllib.request.urlopen(request, timeout=1800) as response:
-        return json.load(response)
+    result = subprocess.run(command, input=json.dumps(payload), stdout=subprocess.PIPE,
+                            encoding="utf-8", check=True, timeout=1800)
+    return json.loads(result.stdout)
+
 
 
 def guide():
@@ -74,7 +75,7 @@ def run(model, request=generate):
 def main():
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
-    summary, drafts = run(os.getenv("OSS_EVAL_MODEL") or "gemma4:e2b")
+    summary, drafts = run(os.getenv("OSS_EVAL_MODEL") or "local")
     summary = dict(date=now, commit=commit, **summary)
     RESULTS.mkdir(exist_ok=True)
     (RESULTS / f"{now}.json").write_text(json.dumps(drafts, indent=2), encoding="utf-8")
