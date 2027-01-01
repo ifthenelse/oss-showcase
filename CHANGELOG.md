@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.0 (2027-01-01)
+
+- Add a Codex plugin marketplace and native installation guidance.
+- Refresh the social image.
+
 ## 0.5.1 (2026-12-31)
 
 - Document installing OSS Showcase across coding agents, including Aider.
